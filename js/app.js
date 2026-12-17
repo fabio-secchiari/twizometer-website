@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }[activeLanguage];
 
                 productsLink.href =
-                    `products.html?lang=${activeLanguage}`;
+                    `./?lang=${activeLanguage}`;
 
             }
 

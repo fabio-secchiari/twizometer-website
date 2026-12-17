@@ -74,7 +74,7 @@ function applyLanguage(lang) {
 
     // Il manuale esiste in EN/DE/FR: in italiano si apre quello inglese.
     document.querySelectorAll("a[data-manual-link]").forEach((a) => {
-        a.href = "index.html";
+        a.href = "manual.html";
     });
 
     applyTheme(document.documentElement.getAttribute("data-theme") || "light", t);
