@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToM+ products</title>
+    <meta name="description" content="ToM+ (Twiz O'Meter): a touch display for the Renault Twizy that shows battery, consumption, trips and charging data from the OBD port.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script defer src="js/site-content.js"></script>
+    <script defer src="js/site.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="products.html">
+            <span class="brand-icon">T+</span>
+            <span>ToM+</span>
+        </a>
+        <nav class="topnav">
+            <a href="products.html" aria-current="page" data-i18n="nav_products">Products</a>
+            <a href="index.html" data-manual-link data-i18n="nav_manual">Manual</a>
+        </nav>
+        <div class="topbar-controls">
+            <select id="language-select" aria-label="Language">
+                <option value="it">🇮🇹 Italiano</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="fr">🇫🇷 Français</option>
+            </select>
+            <button id="theme-toggle" type="button">🌙</button>
+        </div>
+    </div>
+</header>
+
+<main class="site">
+
+    <section class="hero">
+        <div>
+            <h1 data-i18n="hero_title">ToM+</h1>
+            <p data-i18n="hero_text"></p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#products" data-i18n="hero_products">Products</a>
+                <a class="btn btn-secondary" href="index.html" data-manual-link data-i18n="hero_manual">Manual</a>
+            </div>
+        </div>
+        <img src="figures/dashboard.jpg" alt="ToM+">
+    </section>
+
+    <section class="section" id="products">
+        <h2 data-i18n="products_title">Products</h2>
+        <p class="lead" data-i18n="products_lead"></p>
+        <div class="products" id="product-grid"></div>
+    </section>
+
+    <section class="section">
+        <p class="notice" data-i18n="notice"></p>
+    </section>
+
+    <section class="section" id="request">
+        <h2 data-i18n="form_title">Information request</h2>
+        <p class="lead" data-i18n="form_lead"></p>
+
+        <form class="form-card" id="request-form" novalidate>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="f-name" data-i18n="f_name">Name</label>
+                    <input id="f-name" name="name" autocomplete="name" required maxlength="100">
+                </div>
+                <div class="field">
+                    <label for="f-email" data-i18n="f_email">Email</label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
+                </div>
+                <div class="field">
+                    <label for="f-country" data-i18n="f_country">Country</label>
+                    <input id="f-country" name="country" autocomplete="country-name" maxlength="60">
+                </div>
+                <div class="field">
+                    <label for="f-product" data-i18n="f_product">Product</label>
+                    <select id="f-product" name="product"></select>
+                </div>
+                <div class="field full">
+                    <label for="f-message" data-i18n="f_message">Message</label>
+                    <textarea id="f-message" name="message" required maxlength="3000" data-i18n-placeholder="f_message_ph"></textarea>
+                </div>
+                <label class="consent field full">
+                    <input type="checkbox" name="consent" required>
+                    <span data-i18n-html="f_consent"></span>
+                </label>
+                <label class="honeypot" aria-hidden="true">
+                    Leave empty <input type="checkbox" name="botcheck" tabindex="-1">
+                </label>
+            </div>
+            <div class="form-footer">
+                <button class="btn btn-primary" type="submit" data-i18n="f_send">Send</button>
+                <span id="form-status" class="form-status" role="status" aria-live="polite"></span>
+            </div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <span>© <span id="year"></span> Fabio Java · ToM+ (Twiz O'Meter)</span>
+        <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
+        <a href="mailto:info.twizometer@gmail.com"><span data-i18n="footer_contact">Contact</span>: info.twizometer@gmail.com</a>
+    </footer>
+
+</main>
+
+</body>
+</html>

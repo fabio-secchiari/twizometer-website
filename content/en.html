@@ -2,24 +2,25 @@
 <p><strong>TOM+ User Manual</strong></p>
 <p>Version 2.0</p>
 <figure>
-<img src="figures/tom_plus.png" style="width:85.0%;height:70.0%" alt="image" />
+<img src="figures/tom_plus.png" style="width:85.0%" alt="image" />
 <figcaption aria-hidden="true">image</figcaption>
 </figure>
 <p>Fabio Java</p>
-<p>2026</p>
+<p>01/09/2026</p>
 </div>
 <h1 class="unnumbered" id="preface">Preface</h1>
-<p><em>This is ToM+ official user manual hand-written by me (Fabio Java) in English, without using any AI tool, neither in this guide nor in the code that makes ToM+ work. Other languages other than English have been automatically translated using</em> <a href="https://www.deepl.com/en/translator">DeepL</a>.<br />
+<p><em>This is ToM+ official user manual hand-written by me (Fabio Java) in English, without using any AI tool, neither in this guide nor in the code that makes ToM+ work. Other languages have been translated automatically, either with an AI language model (LLM) or with</em> <a href="https://www.deepl.com/en/translator">DeepL</a>.<br />
 <em>In an era of automated content generation, this manual stands apart and you can be confident that all provided features and user interface are human-written. This is what makes this project unique among any alternatives: knowing exactly what the code does is the key to consciously develop new features, fix bugs and guarantee support to other ToM+ owners if needed.</em><br />
 <em>ToM+ is costantly evolving with the help of its large community born out from the</em> <a href="https://www.twizy-forum.de/twiz-o-meter">German Twizy forum</a>. <em>If you would like to have a ToM+ unit, email me at</em> <strong>info.twizometer@gmail.com</strong>. <em>If you would like to suggest a new feature, report a bug or even a typo in this manual, please email me or open a pull request on</em> <a href="https://codeberg.org/fabio-java/ToM-Wizard">Codeberg</a>.<br />
 <em>If you own a standard ToM or a BigToM, you can refer to this user manual as well, since the features are basically the same, except for standard ToM where the dashboard page and 3D charging pages are missing.</em><br />
-<em>This user manual is updated to 2.4 ESP firmware version.</em></p>
+<em>ToM is not a commercial product and it’s handmade by an hobbyst like me, each unit is unique and must be considered a prototype, without CE logo or any other official tests. Twiz O’meter reads data from the CAN bus without performing any modifications to the car, but I take no responsibilities for its installation and usage.</em><br />
+<em>This user manual is updated to 2.4 ESP firmware version at date 03/09/2026.</em></p>
 <h1 id="description-and-features-list">Description and Features List</h1>
 <h2 id="tom-feature-highlights">ToM+ Feature Highlights</h2>
 <p>ToM+ has many functions and can be constantly updated along with the firmware development. In the next few paragraphs I will give you a brief introduction of its features, to give you an idea of the type of product that I will explain later in the manual.</p>
 <h3 id="a-new-twizy-dashboard">A new Twizy dashboard</h3>
 <p>Since the dashboard of our Twizy includes some values only, like the speed and the remaining kilometers, I decided to develop this cool display, that will show much more data, reading them directly from the Twizy CAN bus, using the OBD connector in the left glove box. ToM will just “sniff” the values sent out by the Twizy and then show them on the LCD display, allowing many other features. ToM has a tiny but powerful memory that is able to store some of these values while driving to give you a trip history. The capability of it to store some values, makes it possible to save your configurations and customizations on ToM, even after a firmware update.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/dashboard.jpg" style="width:80.0%" />
 <figcaption>
 Dashboard of the ToM+
@@ -27,7 +28,7 @@ Dashboard of the ToM+
 </figure>
 <p>It tries to keep the same style of the original Twizy dashboard, but with a more modern and 3D look. As the original one you have the battery, gear, the remaining kilometers, the speed and the time. But I added the exact <strong>battery percentage</strong>, the engine torque, some status icons, trip information and a lot of other stuff that you can configure as you wish and we will see in detail later.</p>
 <p>The main page is customizable and you can choose what to show on it, as well as the other pages that you can scroll through using the button you can mount on the wiper stalk. The general look of the other pages is shown in the image, with one value in the foreground and the others in the left side. In the bottom you can change the shown page by tapping its icon.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/engine_page.jpg" style="width:80.0%" />
 <figcaption>
 Engine page of the ToM+
@@ -36,8 +37,8 @@ Engine page of the ToM+
 <h3 id="wifi-connectivity">WiFi connectivity</h3>
 <p>The ESP32 board contained in the black box have the capability to connect to a WiFi network access point. Once ToM+ is connected you can do plenty of things. For instance, this device can be used to transfer data from your Twizy to your personal <strong>MQTT</strong> broker, where you can use these values to embed your car in your home automation IoT system.</p>
 <p>This is not the only feature related to the Wi-Fi capability that ToM+ has. It’s able to be an access point as well with its SSID and password, creating a private network with no Internet connection. In this way you can safely connect, <strong>accepting to keep the connection</strong> profile active even if it doesn’t provide any Internet connection (it usually appears with a notify in Android phones 10 seconds after the first connection) and then perform your additional configurations on some web server pages hosted by ToM+ itself. Just type in your favorite browser ToM static private IPv4 (<strong><em>192.188.1.188</em></strong>) and enjoy!</p>
-<figure data-latex-placement="H">
-<img src="figures/landing_page.png" style="height:75.0%" />
+<figure>
+<img src="figures/landing_page.png" style="width:100.0%" />
 <figcaption>
 Web server landing page
 </figcaption>
@@ -47,13 +48,13 @@ Web server landing page
 <p>Along with LCD and black box firmware updates, a minimal Android application is kept updated as well and will allow you to monitor your Twizy real-time data using your smart phone.</p>
 <p>The layout tries to emulate the ToM original graphical interface and relies on <strong>MQTT</strong> protocol to share and transfer values from ToM+ to the application, so you will need to configure it both on the app and on ToM+ MQTT page, swapping the IN and OUT topics. The app is distributed with an <strong>APK</strong> file, a packaged installer for Android applications which allow you to mount this app even without an Internet connection. It’s available <a href="https://www.mediafire.com/file/du7px1bzq0zzdxu/TwizOMeter_v3.1.2.apk/file">clicking here</a>.</p>
 <p>You may need to enable “install apps from unknown sources” flag in your phone settings to open such a file extension <em>(.apk)</em>. At first start you may notice a pop-up saying that this application was created for an older version of Android if you have a newer phone: just say OK and ignore it (it will work fine). Some preview of the charging and settings page of the app:</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/tom_app_charging.png" style="width:80.0%" />
 <figcaption>
 Charging page of the ToM+ Android app
 </figcaption>
 </figure>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/tom_app_settings.png" style="width:65.0%" />
 <figcaption>
 Settings page of the ToM+ Android app
@@ -61,14 +62,14 @@ Settings page of the ToM+ Android app
 </figure>
 <h3 id="brief-consumption-overview">Brief consumption overview</h3>
 <p>ToM will use the 12V battery power supply, taking it directly from the OBD connector and won’t consume much, as shown in the progressive measures down below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/consumption_off.png" style="width:65.0%" />
 <figcaption>
 Consumption when Twizy is OFF
 </figcaption>
 </figure>
 <p>When the motherboard is active and the display is turned on, it consumes about 90 mA. If the WiFi is turned on as well, the power consumption is around the one shown below (maybe a little more due to the last updates that introduced the 3D graphic).</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/consumption_on_wifi.png" style="width:65.0%" />
 <figcaption>
 Consumption when ToM+ is ON with WiFi
@@ -77,7 +78,7 @@ Consumption when ToM+ is ON with WiFi
 <p>When Twizy is OFF, the black box will go to sleep mode and will consume 18 mA. In addition, the touch capability will allow you to interact much more easily with the device and its LCD display. Since it uses a resistive touch technology, you can use your fingers or a small hard plastic stylus pen to press the buttons. It’s not as powerful as capacitive touch screen dashboards but once you have tried it, you can’t do without, trust me!</p>
 <h2 id="provided-tom-kit">Provided ToM+ Kit</h2>
 <p>When ToM+ is shipped, it is usually packaged in a brown box to protect internal boards and sensors from bumps during the travel. In this newer version, no more long cables are needed, just a shorter one connected to the internal ToM+ motherboard, enclosed in a small black plastic container that I usually call “black box”. Of course, along with it, the resistive LCD touch display is provided, where you can view and configure all the stuff. No more screws or tape needed! Just an easy clip on display that fits directly on top of the original dashboard.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/box.png" style="width:80.0%" />
 <figcaption>
 Provided ToM+ kit
@@ -93,7 +94,7 @@ Provided ToM+ kit
 <li><p>A female connector for the button on the wiper stalk.</p></li>
 <li><p>ON/OFF ToM+ power switch</p></li>
 </ul>
-<figure data-latex-placement="H">
+<figure id="fig:blackbox_components">
 <img src="figures/black_box.jpg" style="width:75.0%" />
 <figcaption>
 The black box
@@ -101,7 +102,7 @@ The black box
 </figure>
 <h3 id="the-expansion-connector">The Expansion Connector</h3>
 <p>If you would like to customize more your ToM+ you can easily do this using the connector shown in the image here. In fact it gives an additional 5V power supply coming from VCC (ex red cable) and the GND (ex black cable), so that you can power an external LED, a small buzzer or whatever you prefer. The other two cables are General Input Output Pins, PIN1 (ex yellow) and PIN2 (ex blue). They can have either input or output functions, depending on what you will choose on the <em>“Expansion page”</em> of ToM <strong>web server</strong>. In this latest version of the device, the expansion connector is embedded in the black box (without colored cables) but the pinout remains the same. Remember to remove the protective cover before using it and to use an input voltage of <strong>maximum 3,3V</strong>. For higher voltage provide a proper resistor divider.</p>
-<figure id="fig:expansion_pinout" data-latex-placement="H">
+<figure id="fig:expansion_pinout">
 <img src="figures/expansion_bb.jpg" style="width:70.0%" />
 <figcaption>
 Expansion connector
@@ -109,28 +110,28 @@ Expansion connector
 </figure>
 <h3 id="the-lcd-display-and-stand">The LCD Display and stand</h3>
 <p>The resistive touch LCD display is embedded in a 3D printed stand that clips on the original dashboard. If requested, you can also have a 3D standalone support to mount the display on the glovebox as the standard ToM. In that way, you can have a 2 in 1 device that can be both clip-on or standalone as you wish. A microSD slot is accessible for firmware updates.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/display.png" style="width:80.0%" />
 <figcaption>
 LCD display clip-on
 </figcaption>
 </figure>
 <p>The display, provided with a protective film, as visible in the images, can be put into the 3D container to have an adjustable stand that you can put wherever you like.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/3d_stand_wdisplay.png" style="width:80.0%" />
 <figcaption>
 LCD display standalone
 </figcaption>
 </figure>
 <p>When inside the standalone version, you can fix it with the cover and the screws that you can find in the packet along with the 3D foldable stand, as shown in the images below.</p>
-<figure id="fig:back_cover" data-latex-placement="H">
+<figure id="fig:back_cover">
 <img src="figures/back_cover.png" style="width:80.0%" />
 <figcaption>
 LCD cover provided
 </figcaption>
 </figure>
 <p>The 3D stand also has holes on the base if you want to screw it on the glovebox. The other holes on the frame are made for screwing the back cover to keep the display in place when inside.</p>
-<figure id="fig:bottom_cover_screwholes" data-latex-placement="H">
+<figure id="fig:bottom_cover_screwholes">
 <img src="figures/bottom_cover_screwholes.png" style="width:80.0%" />
 <figcaption>
 LCD cover screw fixing
@@ -138,19 +139,19 @@ LCD cover screw fixing
 </figure>
 <h3 id="additional-useful-components">Additional Useful Components</h3>
 <p>The package includes a cable tie to fix the 3D printed stand for the button to the right wiper stalk (included as well). In addition, there is a bonus sticker if you want to support the project by sticking it somewhere on your Twizy.</p>
-<figure data-latex-placement="H">
+<figure id="fig:cable_tie">
 <img src="figures/cable_tie.jpg" style="width:80.0%" />
 <figcaption>
 Cable tie
 </figcaption>
 </figure>
-<figure id="fig:wiper_stalk_button" data-latex-placement="H">
+<figure id="fig:wiper_stalk_button">
 <img src="figures/wiper_stalk_button.jpg" style="width:80.0%" />
 <figcaption>
 3D printed button for wiper stalk
 </figcaption>
 </figure>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/sticker.png" style="width:80.0%" />
 <figcaption>
 ToM sticker
@@ -162,17 +163,17 @@ ToM sticker
 <p>When ordering the device, you can choose to have the 3D stand along with the clip-on display. So you can choose to install the display in two different ways: using the clip-on mode or using the 3D stand mode. The clip-on mode is the most common and it allows you to attach the display to the car’s dashboard, while the 3D stand mode allows you to place the display on a flat surface inside the car (I usually suggest the right or left glove box).</p>
 <h3 id="clip-on-mode">Clip-on mode</h3>
 <p>If you choose this mode, it is really simple. You just need to clip the display on the dashboard, in a position that is comfortable for you to see while driving. Put the top part of the display on the dashboard and then push the bottom part until it clicks in place.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/clip_on.jpg" style="width:80.0%" />
 <figcaption>
 Clip-on mode installation
 </figcaption>
 </figure>
-<p>Make sure that the cable is not pinched in the bottom part of the display but it is free to move in the apposite hole, otherwise you might damage the cable.</p>
+<p>Make sure that the cable is not pinched in the bottom part of the display but it is free to move in the apposite hole, otherwise you might damage the cable. Then remove the protective film, if you want.</p>
 <h3 id="d-stand-mode">3D stand mode</h3>
 <p>If provided, you can use the 3D stand to place the display on a flat surface inside the car. You can put a double-sided tape on the bottom, so you can stick it to the surface. Or you can use the screwholes on the bottom of the stand to fix it with two screws.</p>
-<p>As we did for the clip-on mode, make sure that the cable is not pinched in the back part of the display when putting the cover on but it is free to move in the apposite hole, otherwise you might damage the cable. Refer to Figure <a href="#fig:back_cover" data-reference-type="ref" data-reference="fig:back_cover">1.2</a> and Figure <a href="#fig:bottom_cover_screwholes" data-reference-type="ref" data-reference="fig:bottom_cover_screwholes">1.3</a> at page  to see the mentioned parts. This is how the 3D stands looks without the display installed.</p>
-<figure data-latex-placement="H">
+<p>As we did for the clip-on mode, make sure that the cable is not pinched in the back part of the display when putting the cover on but it is free to move in the apposite hole, otherwise you might damage the cable. Refer to Figure <a href="#fig:back_cover" data-reference-type="ref" data-reference="fig:back_cover">1.3</a> and Figure <a href="#fig:bottom_cover_screwholes" data-reference-type="ref" data-reference="fig:bottom_cover_screwholes">1.4</a> at page  to see the mentioned parts. This is how the 3D stands looks without the display installed.</p>
+<figure>
 <img src="figures/3d_stand.jpg" style="width:80.0%" />
 <figcaption>
 3D printed empty stand
@@ -180,7 +181,7 @@ Clip-on mode installation
 </figure>
 <h3 id="cable-connection">Cable connection</h3>
 <p>Then you can remove the protective film from the display and plug in the cable to power it. The other end of the cable needs to be connected to the black box, which will be installed in the next step. It fits only in one way, so make sure to align the connector properly before plugging it in.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/bb_connection.jpg" style="width:80.0%" />
 <figcaption>
 Black box connection
@@ -189,715 +190,253 @@ Black box connection
 <h2 id="black-box-position">Black box position</h2>
 <p>After you have decided where to place the display, you need to plug in the black box.</p>
 <p>The black box needs to be connected to the car’s OBD2 port, which is located inside the left glove box of the Twizy. If you’ve never opened it before, you will find a small plastic cover that you need to remove to access the OBD2 port. Once you have access, simply plug in the black box and make sure it is securely connected. It only fits in one way, so make sure to align the connector properly before plugging it in.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/obd_connector.png" style="width:80.0%" />
 <figcaption>
 OBD2 connector location in the Twizy
 </figcaption>
 </figure>
 <p><strong>Only after connecting the display</strong> you can enable the switch on the black box. And the installation is complete! Now you can start your Twizy and enjoy the ToM+ features.</p>
+<h2 id="wiper-stalk-button-position">Wiper stalk button position</h2>
+<p>Now it’s time to install, if provided, the wiper stalk button to control ToM+ or BigToM without having to use the touch screen. Just to be clear this button is shown in Figure <a href="#fig:wiper_stalk_button" data-reference-type="ref" data-reference="fig:wiper_stalk_button">1.6</a> and must be connected to the plug next to the black box switch as highlighted in Figure <a href="#fig:blackbox_components" data-reference-type="ref" data-reference="fig:blackbox_components">1.1</a> and below.<br />
+</p>
+<figure>
+<img src="figures/ButtonConnector.JPG" style="width:70.0%" />
+<figcaption>
+Black box wiper stalk button connection.
+</figcaption>
+</figure>
+<p>To fix and secure the button to the wiper stalk (I personally suggest using it on the right one), you will need a cable zip tie, provided in the received kit as shown in Figure <a href="#fig:cable_tie" data-reference-type="ref" data-reference="fig:cable_tie">1.5</a>.</p>
+<figure>
+<img src="figures/button_installed.jpg" style="width:80.0%" />
+<figcaption>
+Wiper stalk button position.
+</figcaption>
+</figure>
+<p>To know how to use the wiper stalk button refer to Section <a href="#sec:web_wiper_stalk" data-reference-type="ref" data-reference="sec:web_wiper_stalk">4.4.7.5</a>, where it’s also explained how to customize button presses and performed actions.</p>
+<h2 id="twin-tom-secondary-display-installation">Twin ToM — Secondary display installation</h2>
+<p>The Twin ToM was designed for original <strong>standard ToM owners</strong> to find a new use for the smaller LCD display as an auxilliary screen. The two displays work simoultaneously with the same black box and you can monitor different pages at the same time. If you are a ToM+ owner, you can ask for the smaller display and have an auxilliary display too.<br />
+The suggested usage is having the dashboard page on the bigger display (because this page is not available on the smaller one) and any other page on the standard ToM display, for instance to monitor motor data.<br />
+This will work with the original black box version, by updating to the latest firmware version only. To connect both displays instead, you will need an USB switch adapter that looks like the one in the image below. To have the <strong>Twin ToM</strong> just email me and ask for the upgrade and you will receive the bigger ToM+ display along with the shown adapter.</p>
+<figure>
+<img src="figures/twintom_adapter.jpg" style="width:70.0%" />
+<figcaption>
+Twin ToM double USB provided adapter.
+</figcaption>
+</figure>
+<p>As already mentioned, Twin ToM is compatible with ToM+ but it requires a different adapter, than you will receive along with the smaller auxilliary display if you contact me via email at <strong>info.twizometer@gmail.com</strong>.</p>
 <h1 id="basic-user-interface-explanation">Basic user interface explanation</h1>
 <h2 id="sec:icon_list">Icon meaning list</h2>
 <p>The User Interface (UI) of ToM is really intuitive and easy to use, and each data is represented with a specific icon which usually reminds what that data can be useful for. Here is a list of all icons which you could find on the ToM and their meanings.</p>
 <h3 id="sec:page_icon_list">Page icons</h3>
 <p>Page icons are the icons which you can find on the bottom line of the ToM+ display and they are used to switch between the different pages. Since the last update they have been revamped with a 3D metallic look.</p>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryV2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryV2.png" style="height:8mm" alt="image" /> <strong>Battery page</strong><br />
+Shows main values about the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Motor.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Motor.png" style="height:8mm" alt="image" /> <strong>Engine page</strong><br />
+Shows main values about the engine.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryInfo2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryInfo2.png" style="height:8mm" alt="image" /> <strong>Battery info page</strong><br />
+Shows detailed information about battery cells.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /> <strong>Alarm log page</strong><br />
+Shows the list of last alarms triggers and their details.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Error.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Error.png" style="height:8mm" alt="image" /> <strong>Error log page</strong><br />
+Shows the list of last errors and their details.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/TripLog.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/TripLog.png" style="height:8mm" alt="image" /> <strong>Trip log page</strong><br />
+Shows the list of last trips and their details.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Gyroscope.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Gyroscope.PNG" style="height:8mm" alt="image" /> <strong>Gyroscope page</strong><br />
+Shows main values about the gyroscope and miscellaneous.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Street0Ok_v2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Street0Ok_v2.png" style="height:8mm" alt="image" /> <strong>Trip page</strong><br />
+Shows main values about the selected trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/3Dots.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/3Dots.PNG" style="height:8mm" alt="image" /> <strong>Settings page</strong><br />
+Shows various settings and options for the ToM+.</p>
 </div>
 <h3 id="sec:item_numbers">Battery group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatterySoc.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatterySoc.jpg" style="height:8mm" alt="image" /> <strong>(1) State Of Charge (%)</strong><br />
+The current state of charge of the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatterySoh.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatterySoh.jpg" style="height:8mm" alt="image" /> <strong>(2) State Of Health (%)</strong><br />
+The current state of health of the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryKwh.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryKwh.jpg" style="height:8mm" alt="image" /> <strong>(6) Battery remaining capacity (<span class="math inline"><em>k</em><em>W</em><em>h</em></span>)</strong><br />
+The remaining energy stored in the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryA.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryA.jpg" style="height:8mm" alt="image" /> <strong>(7) Battery instant current consumption (<span class="math inline"><em>A</em></span>)</strong><br />
+The current flowing through the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryA+red.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryA_red.png" style="height:8mm" alt="image" /> <strong>(7) Battery current recharge (<span class="math inline"><em>A</em></span>)</strong><br />
+The current recharge by regenerative braking.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryKw.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryKw.png" style="height:8mm" alt="image" /> <strong>(54) Battery instant power (<span class="math inline"><em>k</em><em>W</em></span>)</strong><br />
+The power flowing through the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Battery3°.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Battery3_deg.jpg" style="height:8mm" alt="image" /> <strong>(3) Battery temperature (°C)</strong><br />
+The current temperature of the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryV2.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryV2.jpg" style="height:8mm" alt="image" /> <strong>(25) Battery voltage (<span class="math inline"><em>V</em></span>)</strong><br />
+The current voltage of the traction battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryV.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryV.jpg" style="height:8mm" alt="image" /> <strong>(39) 12V battery voltage (<span class="math inline"><em>V</em></span>)</strong><br />
+The current voltage of the 12V battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryDiff.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryDiff.png" style="height:8mm" alt="image" /> <strong>(5) Min-Max battery cell difference (<span class="math inline"><em>V</em></span>)</strong><br />
+The difference between the minimum and maximum battery cell voltages.</p>
 </div>
 <h3 id="charging-group">Charging group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/CEta.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/CEta.png" style="height:8mm" alt="image" /> <strong>(55) Charging ETA (<span class="math inline"><em>m</em><em>i</em><em>n</em></span>)</strong><br />
+The estimated time remaining for the battery to be fully charged.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Charge°.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Charge_deg.png" style="height:8mm" alt="image" /> <strong>(57) Charger temperature (°C)</strong><br />
+The current temperature of the charger.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/ChargedKwh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/ChargedKwh.png" style="height:8mm" alt="image" /> <strong>(56) Charged energy (<span class="math inline"><em>k</em><em>W</em><em>h</em></span>)</strong><br />
+The amount of energy that has been charged into the battery.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/ChargeKwh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/ChargeKwh.png" style="height:8mm" alt="image" /> <strong>(58) Instant charging power (<span class="math inline"><em>k</em><em>W</em></span>)</strong><br />
+The current power being delivered to the battery.</p>
 </div>
 <h3 id="motor-group">Motor group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/MotoRPM2.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/MotoRPM2.jpg" style="height:8mm" alt="image" /> <strong>(8) Motor RPM (<span class="math inline"><em>r</em><em>p</em><em>m</em></span>)</strong><br />
+The current revolutions per minute of the motor.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/MotorNm.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/MotorNm.jpg" style="height:8mm" alt="image" /> <strong>(9) Motor torque (<span class="math inline"><em>N</em><em>m</em></span>)</strong><br />
+The current torque being produced by the motor.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Motor°2.jpg" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Motor_deg2.jpg" style="height:8mm" alt="image" /> <strong>(4) Motor temperature (°C)</strong><br />
+The current temperature of the motor.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Sev°.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Sev_deg.png" style="height:8mm" alt="image" /> <strong>(45) Sevcon temperature (°C)</strong><br />
+The current temperature of the Sevcon controller.</p>
 </div>
 <h3 id="expansion-port-group">Expansion port group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Pin1.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Pin1.png" style="height:8mm" alt="image" /> <strong>(40) Expansion port PIN1 (<span class="math inline">0/1</span>)</strong><br />
+The binary state of the expansion port PIN1.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Pin2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Pin2.png" style="height:8mm" alt="image" /> <strong>(41) Expansion port PIN2 (<span class="math inline">0/1</span>)</strong><br />
+The binary state of the expansion port PIN2.</p>
 </div>
 <h3 id="gyroscope-group">Gyroscope group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/InclDX.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/InclDx.PNG" style="height:8mm" alt="image" /> <strong>(62) Gyroscope right X-axis (°)</strong><br />
+The current right angle of the gyroscope along the X-axis.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/InclSX.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/InclSx.PNG" style="height:8mm" alt="image" /> <strong>(62) Gyroscope left X-axis (°)</strong><br />
+The current left angle of the gyroscope along the X-axis.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/UphillTwizy.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/UphillTwizy.png" style="height:8mm" alt="image" /> <strong>(63) Frontal uphill inclination (°)</strong><br />
+The current frontal uphill angle of the gyroscope.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/DownhillTwizy.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/DownhillTwizy.png" style="height:8mm" alt="image" /> <strong>(63) Frontal downhill inclination (°)</strong><br />
+The current frontal downhill angle of the gyroscope.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/GyroAcc.JPG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/GyroAcc.JPG" style="height:8mm" alt="image" /> <strong>(61) Gyroscope acceleration (<span class="math inline"><em>m</em>/<em>s</em><sup>2</sup></span>)</strong><br />
+The current car acceleration measured by the gyroscope.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Gtemp.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Gtemp.PNG" style="height:8mm" alt="image" /> <strong>(60) ToM+ black box temperature (°C)</strong><br />
+The current temperature of the ToM+ black box.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Timer.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Timer.PNG" style="height:8mm" alt="image" /> <strong>(59) Time elapsed (<span class="math inline"><em>m</em><em>i</em><em>n</em></span>)</strong><br />
+The current time elapsed from power on.</p>
 </div>
 <h3 id="trip-group">Trip group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 38%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tKm.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tKm.png" style="height:8mm" alt="image" /> <strong>(46) Trip distance (<span class="math inline"><em>k</em><em>m</em></span>)</strong><br />
+The current distance traveled in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tKmh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tKmh.png" style="height:8mm" alt="image" /> <strong>(53) Trip average speed (<span class="math inline"><em>k</em><em>m</em>/<em>h</em></span>)</strong><br />
+The current average speed in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tKmR.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tKmR.png" style="height:8mm" alt="image" /> <strong>(47) Trip kilometers left (<span class="math inline"><em>k</em><em>m</em></span>)</strong><br />
+The remaining kilometer range with the current trip consumption.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tkWh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tkWh.png" style="height:8mm" alt="image" /> <strong>(49) Trip total power consumption (<span class="math inline"><em>k</em><em>W</em><em>h</em></span>)</strong><br />
+The total power consumption in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tkWh100.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tkWh100.png" style="height:8mm" alt="image" /> <strong>(50) Trip power consumption per 100 kilometers (<span class="math inline"><em>k</em><em>W</em><em>h</em>/100<em>k</em><em>m</em></span>)</strong><br />
+The current power consumption per 100 kilometers in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tkWh1min.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tkWh1min.png" style="height:8mm" alt="image" /> <strong>(52) Trip power consumption per minute (<span class="math inline"><em>k</em><em>W</em><em>h</em>/<em>m</em><em>i</em><em>n</em></span>)</strong><br />
+The current power consumption per minute in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tTimer.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tTimer.png" style="height:8mm" alt="image" /> <strong>(48) Trip time (<span class="math inline"><em>m</em><em>i</em><em>n</em></span>)</strong><br />
+The current time elapsed in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tUphill.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tUphill.png" style="height:8mm" alt="image" /> <strong>(38) Trip uphill average inclination (°)</strong><br />
+The average uphill inclination in the current trip.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/tDownhill.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/tDownhill.png" style="height:8mm" alt="image" /> <strong>(38) Trip downhill average inclination (°)</strong><br />
+The average downhill inclination in the current trip.</p>
 </div>
 <h3 id="dashboard-group">Dashboard group</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 38%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/ODO.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/ODO.png" style="height:8mm" alt="image" /> <strong>(42) Odometer (<span class="math inline"><em>k</em><em>m</em></span>)</strong><br />
+The total distance traveled by the vehicle.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 38%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Kmh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Kmh.png" style="height:8mm" alt="image" /> <strong>Current speed (<span class="math inline"><em>k</em><em>m</em>/<em>h</em></span>)</strong><br />
+(44) The current speed of the vehicle.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/KmhR.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/KmhR.png" style="height:8mm" alt="image" /> <strong>(43) Kilometers left (<span class="math inline"><em>k</em><em>m</em></span>)</strong><br />
+The remaining distance calculated by the original dashboard.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/KmRCalc.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/KmRCalc.PNG" style="height:8mm" alt="image" /> <strong>(51) Calculated kilometers left (<span class="math inline"><em>k</em><em>m</em></span>)</strong><br />
+The km left calculated by the ToM+ with customizable weighted average.</p>
 </div>
-<p><span id="fig:calculated_kilometers_left" data-label="fig:calculated_kilometers_left"></span></p>
+<p><span id="fig:calculated_kilometers_left" label="fig:calculated_kilometers_left"></span></p>
 <h2 id="dashboard-page">Dashboard page</h2>
 <p>This section will cover the explanation of the dashboard page, which is the main page of the ToM+, so probably the one you will use the most. In the image below I have numbered the most important parts and I will explain each of them in the following paragraphs.</p>
-<figure id="fig:dashboard_layout" data-latex-placement="H">
+<figure id="fig:dashboard_layout">
 <img src="figures/dashboard_numbers.PNG" style="width:80.0%" />
 <figcaption>
 Dashboard page with numbered parts.
@@ -955,7 +494,7 @@ Dashboard page with numbered parts.
 </dl>
 <h2 id="sec:main-layout">The pages layout</h2>
 <p>The layout can be divided in two main parts, that we will see in detail in the next two paragraphs. The first is the data monitor which has some features to change the data shown in foreground choosing from the ones listed in the side bar. The second is the status icon bar, usually in the bottom of the page. The battery, motor, gyroscope and trip pages share the same layout, shown in the picture.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/engine_page.jpg" style="width:80.0%" />
 <figcaption>
 Example of the shared layout (the motor page).
@@ -966,7 +505,7 @@ The right area of the screen is mainly occupied by the foreground data (or simpl
 In the bottom there is a list of icons, which are used to switch between the different pages of the ToM+. The icons are the same for all pages, and they were all listed in Section <a href="#sec:page_icon_list" data-reference-type="ref" data-reference="sec:page_icon_list">3.1.1</a>. In the top left corner there is a small icon which shows the current gear of the vehicle. If pressed, <strong>it will take you back to the dashboard page</strong>, we’ve just discussed. In the top right corner there are three small dots, which if pressed will open the settings page. Lastly, on the long white line at the bottom of the screen, there is the status bar with some icons we will discuss later.</p>
 <h3 id="changing-the-foreground-data">Changing the foreground data</h3>
 <p>Changing the data shown in foreground is really easy and intuitive. You can do it just by tapping on the icon of the data you want to show in foreground and the values will swap. In this way you can also rearrange the data in the left side of the screen, which is really useful if you want to have a specific data in an arbitrary order.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/change_foreground.jpg" style="width:70.0%" />
 <figcaption>
 Example of changing the foreground data (in the motor page).
@@ -975,7 +514,7 @@ Example of changing the foreground data (in the motor page).
 <p>As an example, in the picture above, the user has tapped on the icon of the motor RPM, which is currently shown in the left side of the screen. The two values have swapped and now the motor RPM is shown in foreground, while the battery SOC is shown in the left grid.</p>
 <h3 id="changing-the-active-page">Changing the active page</h3>
 <p>To change the active page, you can tap on the icon of the page you want to switch to, which is located in the bottom line of the screen. The icon will become orange and the new page will be displayed. In the image the active page is the motor page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/changing_page.jpg" style="width:70.0%" />
 <figcaption>
 Example of changing the active page (in the motor page).
@@ -984,7 +523,7 @@ Example of changing the active page (in the motor page).
 <p>Each of these actions can be performed using the button on the right wiper stalk, which is really useful when driving, since you can keep your eyes on the road and your hands on the steering wheel. The button can be used to cycle between the different pages, to change the foreground data and more. It will be described in detail in Section <a href="#sec:web_wiper_stalk" data-reference-type="ref" data-reference="sec:web_wiper_stalk">4.4.7.5</a>.</p>
 <h3 id="sec:status_icon_bar">The status icon bar</h3>
 <p>Below the buttons to change page discussed in the previous paragraph, there is a long white line that will show you the network connection status and when alarms or errors trigger as well. At the beginning of the line, as you can see in the picture, is located a small twizy icon with a number: it’s a button that will take you to the trip page, that will be discussed later in Section <a href="#sec:trip_page" data-reference-type="ref" data-reference="sec:trip_page">3.6</a>. Now let’s see the status icon bar.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/status_icon_bar.jpg" style="width:70.0%" />
 <figcaption>
 The status icon bar.
@@ -994,7 +533,7 @@ The status icon bar.
 The next icon is a purple cloud with the <strong>“MQTT”</strong> text in it and, as you can guess, stands for the <strong>MQTT</strong> connection status. The position of this icon is fixed and can’t be changed, as it is for Wi-Fi one. Another similarity with the previous icon is that can be either fixed or greyed out with the same color code as before.<br />
 Then we have the error icon, which is a red rectangle with the <strong>“ERR”</strong> text in it. It will be displayed when an error is present or hidden when there are no errors.<br />
 Finally we have alarm icons, represented with colored stars. Stars available are the one shown in the picture, you can select which one to use for each alarm in the web server Alarm triggers page. There you can choose whether to make them blink or not.</p>
-<figure id="fig:alarm_icons" data-latex-placement="H">
+<figure id="fig:alarm_icons">
 <img src="figures/alarm_icons.png" style="width:70.0%" />
 <figcaption>
 The alarm icons.
@@ -1002,8 +541,8 @@ The alarm icons.
 </figure>
 <h3 id="pop-ups">Pop-ups</h3>
 <p>On these pages, pop-ups will appear, depending on your configurations set on the web server “Alarm triggers” page. There are two main types of pop-ups: the first one that won’t disappear until you notice and press it (this type will block the whole system, pausing the values in the left grid and the foreground value as well). Otherwise, if you don’t want to be bothered while driving you can use the second pop-up type, which was specifically designed to automatically disappear after 10 seconds.<br />
-Here you can see an example of the simplest type of pop-up where the circled warning icon will keep blinking. As you can see it’s composed by a yellow box with a dotted outline which contains the icon of the value and the value itself that triggered the alarm previously set on the web server page (motor temperature = 35° C).</p>
-<figure data-latex-placement="H">
+Here you can see an example of the simplest type of pop-up where the circled warning icon will keep blinking. As you can see it’s composed by a yellow box with a dotted outline which contains the icon of the value and the value itself that triggered the alarm previously set on the web server page (motor temperature = 35°C).</p>
+<figure>
 <img src="figures/pop-up.PNG" style="width:70.0%" />
 <figcaption>
 An example of a pop-up.
@@ -1011,7 +550,7 @@ An example of a pop-up.
 </figure>
 <h2 id="the-battery-info-page">The battery info page</h2>
 <p>The battery info page will give you more detailed info about every single cell of the battery. As you may know standard Twizy batteries have 14 cells and a shared temperature sensor for each couple of them. In this page you are able to monitor each cell voltage and its temperature as well, and you can also have an overview of the full battery voltage. In the image is shown how it usually looks like.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/binfo_page.jpg" style="width:80.0%" />
 <figcaption>
 The battery info page.
@@ -1020,15 +559,15 @@ The battery info page.
 <h3 id="checking-voltage-and-temperature">Checking voltage and temperature</h3>
 <p>As shown in the image above in the left side of the page is located a battery shaped white line which contains a small table with the first seven cells voltages. To see the remaining cell voltages press the orange and white arrow symbol (the one circled in the next photo) and the grid will show the next values.</p>
 <p>If you press the same arrow button again the data shown will change again, becoming the cells temperatures, expressed in Celsius. The foreground value would change as well and as you may notice from the icon above it, showing the full battery temperature, which is the same of each cell in this example. Refer to the image below to see the change.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/binfo_page2.jpg" />
+<figure>
+<img src="figures/binfo_page2.jpg" style="width:100.0%" />
 <figcaption>
 Remaining cell voltages.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/binfo_page3.jpg" />
+<img src="figures/binfo_page3.jpg" style="width:100.0%" />
 <figcaption>
 Cell temperatures.
 </figcaption>
@@ -1039,7 +578,7 @@ Cell temperatures.
 </figure>
 <h3 id="sec:condensed_binfo">The condensed battery info page</h3>
 <p>Pressing the same button again will take you to a special page which contains all the data we discussed in the previous paragraph at once.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/binfo_page_condensed.png" style="width:80.0%" />
 <figcaption>
 The condensed battery info page.
@@ -1051,7 +590,7 @@ An important note of the last update is the difference between the cell with the
 You can decide in the settings whether this condensed battery page is shown as the default page when you press the battery info button or not. The process is shown in Section <a href="#sec:settings_page" data-reference-type="ref" data-reference="sec:settings_page">3.10</a>. If you select the option to have all the four page we saw in this paragraph, then you can also press the arrow button while on the condensed page to cycle back to the other battery pages info.</p>
 <h2 id="sec:alarm_log">The alarm log page</h2>
 <p>In this page you will be able to see all alarm triggers, if you missed one or if you put them silent not to be disturbed while driving. Let’s see how it looks like.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_page.jpg" style="width:80.0%" />
 <figcaption>
 The 3D alarm log page.
@@ -1059,7 +598,7 @@ The 3D alarm log page.
 </figure>
 <p>The image show a small table which contains the item that caused the alarm to trigger paired with its icon and its value. Then I added a date and time as well (available if connected to a network the first time) to know when that record was added to the list.<br />
 In the next images (with the old design), most records are related to the battery SOC, specifically when it goes below the 30%. You will discover how to set your own alarm on the web server in Section <a href="#sec:web_alarm_triggers" data-reference-type="ref" data-reference="sec:web_alarm_triggers">4.4.8</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_log_old1.png" style="width:70.0%" />
 <figcaption>
 The 3D alarm log page.
@@ -1067,7 +606,7 @@ The 3D alarm log page.
 </figure>
 <h3 id="checking-older-alarm-triggers">Checking older alarm triggers</h3>
 <p>If you need to see older alarm triggers, which doesn’t appear in the list of the first seven ones, then you can press the yellow warning icon at the top of the table, and this will change the values shown with the older ones. You can do this action twice, because ToM is able store up to 21 alarm triggers and forgets older ones.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_log_old2.png" style="width:100.0%" />
 <figcaption>
 Changing the shown triggers.
@@ -1076,7 +615,7 @@ Changing the shown triggers.
 <p>As you can see in these two photos of the alarm log page, when I pressed the circled yellow warning button the data shown changed with some of the older ones as you may notice comparing the dates. The item counter on the left changed as well (8–14).</p>
 <h3 id="sec:delete_log_record">Deleting an alarm trigger</h3>
 <p>If you don’t need one or more records anymore, you can choose to delete some of them. Select one or more records to permanently remove by pressing their date or time (a small red check sign will appear next to the chosen records). Then press the trash can icon circled in yellow in the second photo to delete the selected records. Those records will disappear and will be replaced by the next records, causing a shift of the whole list as you may notice in the second picture.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_log_old3.jpg" style="width:100.0%" />
 <figcaption>
 Deleting selected alarm triggers.
@@ -1085,7 +624,7 @@ Deleting selected alarm triggers.
 <p>In this page there aren’t any status icon bar or buttons to change page, since it’s quite a settings page and doesn’t need such controls. To exit, press the arrow button in the bottom right corner and ToM will take you to the page you were before viewing the alarm log page and from that you can change the active page again.</p>
 <h2 id="sec:trip_page">The trip page</h2>
 <p>This page is able to store the data about a trip <em>(trip means the time from when you start driving to when you power off your Twizy)</em> and then decide to store or discard these values when you start driving again. You can store simultaneously up to five trip data. The layout is the same as the main page, so the controls to change the order of the values or the data in foreground was already discussed in Section <a href="#sec:main-layout" data-reference-type="ref" data-reference="sec:main-layout">3.3</a>. Next paragraphs are about how to reset a trip and how to change the current trip.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/trip_page_full.jpg" style="width:80.0%" />
 <figcaption>
 The trip page.
@@ -1097,15 +636,15 @@ To see in what trip ToM is currently recording refer to the orange number in the
 <h3 id="disable-trip-recording">Disable trip recording</h3>
 <p>In this example I’m currently on the motor page and I’m recording data on the fifth trip page, as it’s specified by the small orange number near the trip icon. If you want to pause the trip recording, you can do that on ToM+ by <strong>holding down for three seconds the trip button</strong> while another page is active (in this example the battery one).<br />
 </p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/trip_page_on.jpg" />
+<figure>
+<img src="figures/trip_page_on.jpg" style="width:100.0%" />
 <figcaption>
 Trip recording active on trip 5.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/trip_page_off.jpg" />
+<img src="figures/trip_page_off.jpg" style="width:100.0%" />
 <figcaption>
 Trip recording paused.
 </figcaption>
@@ -1120,31 +659,31 @@ Trip recording paused.
 <h2 id="sec:trip_history">The trip history page</h2>
 <p>This page stores the data of the last twenty trips and the layout is the same as the alarm log page. The values are updated and stored only when the selected trip is the <strong>number 5</strong>.</p>
 <h3 id="how-to-access-the-trip-history-page">How to access the trip history page</h3>
-<p>This page is not accessible from the main page, but you can reach it by <strong>long pressing the alarm log icon</strong> in the bottom line of the screen until it changes. This is because the trip history page is not a page you will use often, so it was decided to hide it from the main page to save space, as well as the error page. So, the sequence of pages available by <strong>long pressing the alarm log icon</strong> are: alarm log page (Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> error page (Section <a href="#sec:error_page" data-reference-type="ref" data-reference="sec:error_page">3.8</a>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> trip history page <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> back to alarm log page, each one with the respective icon.<br />
+<p>This page is not accessible from the main page, but you can reach it by <strong>long pressing the alarm log icon</strong> (i.e. the fourth one) in the bottom line of the screen until it changes. This is because the trip history page is not a page you will use often, so it was decided to hide it from the main page to save space, as well as the error page. So, the sequence of pages available by <strong>long pressing the alarm log icon</strong> are: alarm log page (Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a>) <span class="math inline">→</span> error page (Section <a href="#sec:error_page" data-reference-type="ref" data-reference="sec:error_page">3.8</a>) <span class="math inline">→</span> trip history page <span class="math inline">→</span> back to alarm log page, each one with the respective icon. Next time ToM+ turns on, trip history page will be the default fourth icon.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/enter_trip_log_page.jpg" style="width:80.0%" />
 <figcaption>
 The icon to access the trip history page.
 </figcaption>
 </figure>
 <h3 id="main-trip-history-page-controls">Main trip history page controls</h3>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/trip_history_page.jpg" style="width:80.0%" />
 <figcaption>
 The trip history page.
 </figcaption>
 </figure>
 <p>In this image you can see the first seven trips stored in the list, with their date and time, the distance traveled. You can easily change the data shown on each row by pressing on the icon of the data as shown below. The data will cycle between most of the trip data available, so you can choose which one to show. In the next images you can see the same page with the trip power consumption and average speed.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/trip_log_kwh.jpg" />
+<figure>
+<img src="figures/trip_log_kwh.jpg" style="width:100.0%" />
 <figcaption>
 Showing trip power consumption.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/trip_log_kmh.jpg" />
+<img src="figures/trip_log_kmh.jpg" style="width:100.0%" />
 <figcaption>
 Showing trip average speed.
 </figcaption>
@@ -1157,17 +696,17 @@ Showing trip average speed.
 <h2 id="sec:error_page">The error page</h2>
 <p>This page is similar to the alarm log page and the trip history page, but it will show you the last DTC errors that occurred. The controls to delete records or to see older ones was already discussed in Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a></p>
 <h3 id="how-to-access-the-error-page">How to access the error page</h3>
-<p>This page is not accessible from the main page, but you can reach it by <strong>long pressing the alarm log icon</strong> in the bottom line of the screen until it changes. As we discussed before, the sequence of pages available by long pressing the alarm log icon are: alarm log page (Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> error page <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> trip history page (Section <a href="#sec:trip_history" data-reference-type="ref" data-reference="sec:trip_history">3.7</a>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> back to alarm log page, each one with the respective icon.<br />
+<p>This page is not accessible from the main page, but you can reach it by <strong>long pressing the alarm log icon</strong> (i.e. the fourth one) in the bottom line of the screen until it changes. As we discussed before, the sequence of pages available by long pressing the alarm log icon are: alarm log page (Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a>) <span class="math inline">→</span> error page <span class="math inline">→</span> trip history page (Section <a href="#sec:trip_history" data-reference-type="ref" data-reference="sec:trip_history">3.7</a>) <span class="math inline">→</span> back to alarm log page, each one with the respective icon. Next time ToM+ turns on, error page will be the default fourth icon.<br />
 </p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/enter_error_page.jpg" />
+<figure>
+<img src="figures/enter_error_page.jpg" style="width:100.0%" />
 <figcaption>
 The icon to access the error page.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/error_page.jpg" />
+<img src="figures/error_page.jpg" style="width:100.0%" />
 <figcaption>
 Showing the error page.
 </figcaption>
@@ -1179,12 +718,13 @@ Showing the error page.
 <h3 id="main-error-page-controls">Main error page controls</h3>
 <p>As you can see in the second image above, the error page is similar to the alarm log page. It shows a list of the last 14 errors that occurred, with their ODO, the DTC number, the DF number if available, and a representative icon. Refer to the relative page on the web server for more information such as SOC, speed and a brief description (Section <a href="#sec:web_diagnostic" data-reference-type="ref" data-reference="sec:web_diagnostic">4.4.15</a>).<br />
 By pressing on the icon of the error (circled in yellow in the image) you can cycle between the pages of stored errors, which are 14 in total. The first page shows the last 7 errors, while the second page shows the older ones. To <strong>delete error records</strong> both in this page and on the car, simply click on the trash can icon.<br />
+To enable DF numbers and descriptions please refer to Section <a href="#sec:add_wifi_profile" data-reference-type="ref" data-reference="sec:add_wifi_profile">4.1.2</a>. If DF numbers are shown (instead of <em>???</em>) you can press that number to have <strong>additional description</strong> about the pressed error. The seventh line will be replaced by this additional info and you can click on it to hide again.<br />
 As in other pages the space wasn’t enough to put the buttons to change page, so you can press the exit button in the bottom right corner to go back to the previous page and then change the active one if you want.</p>
 <h2 id="sec:charging_page">The charging page</h2>
 <p>This page doesn’t show while driving and there isn’t a specific button to view it. That is mainly because this charging screen appears automatically when Twizy is currently in charge state.</p>
 <p>As you can see in the image the layout is the same as the dashboard page. The current SOC is shown in the center replacing the speed value.<br />
 An animation will start as well, with a different speed depending on the charging power level. In the photo below there are also some charging specific data, which you can change in the settings as it will be explained later. In this page you don’t have the icons status bar, but you still have the network status icons in the bottom right corner, since you can monitor your car charging values when the car is powered off too. In fact, ToM+ will power on automatically when you plug your Twizy into a valid power supply.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/charging_page.jpg" style="width:80.0%" />
 <figcaption>
 The charging page.
@@ -1193,7 +733,7 @@ The charging page.
 <dl>
 <dt><strong>1</strong></dt>
 <dd>
-<p>Current power stored in the battery, expressed in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>W</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">kWh</annotation></semantics></math>.</p>
+<p>Current power stored in the battery, expressed in <span class="math inline"><em>k</em><em>W</em><em>h</em></span>.</p>
 </dd>
 <dt><strong>2</strong></dt>
 <dd>
@@ -1201,7 +741,7 @@ The charging page.
 </dd>
 <dt><strong>3</strong></dt>
 <dd>
-<p>Current charging power, expressed in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">kW</annotation></semantics></math>, used to fill the right side of the power bar.</p>
+<p>Current charging power, expressed in <span class="math inline"><em>k</em><em>W</em></span>, used to fill the right side of the power bar.</p>
 </dd>
 <dt><strong>4</strong></dt>
 <dd>
@@ -1226,7 +766,7 @@ The charging page.
 </dl>
 <h2 id="sec:settings_page">The settings page</h2>
 <p>In order to let ToM be much more customizable here is the settings page, accessed by pressing the three dots on the top right corner in any of the main pages. Now you can easily edit the basic appearance of your personal ToM.</p>
-<figure id="fig:settings_page" data-latex-placement="H">
+<figure id="fig:settings_page">
 <img src="figures/settings_page1.jpg" style="width:80.0%" />
 <figcaption>
 The first settings page.
@@ -1243,7 +783,7 @@ The first settings page.
 <p>As you may notice in the image above, the circled button in the top right corner will tell you which settings page you are currently on. In this case it’s the first one, but you can press it to switch to the second one. The first page is mainly about the appearance of the ToM+, while the second one is about the behavior of the ToM+ and some other advanced settings.</p>
 <h4 id="customizing-page-values">Customizing page values</h4>
 <p>If you want to change the order of the data displayed in one of the page or even combine data from different pages you can do it in the settings page, following this steps.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/settings_page1_values.jpg" style="width:80.0%" />
 <figcaption>
 Customizing page values.
@@ -1252,7 +792,7 @@ Customizing page values.
 <p>Pressing on the first icon you will cycle between all available pages whose icons were explained before in Section <a href="#sec:page_icon_list" data-reference-type="ref" data-reference="sec:page_icon_list">3.1.1</a> and will let you customize values for that specific page. In the image above the user has selected the gyroscope page, so the values shown on the right are the ones currently set for that page.<br />
 Each of the five icons under the <strong>Displayed Data</strong> header can be customized just tapping on it, cycling between all data until you find the desired one (icon meaning explained in Section <a href="#sec:icon_list" data-reference-type="ref" data-reference="sec:icon_list">3.1</a>). For instance you can also choose to put some motor data on the battery page as well, combining the two of them.<br />
 </p>
-<figure id="fig:icon_arrangement" data-latex-placement="H">
+<figure id="fig:icon_arrangement">
 <img src="figures/settings_page1_matching.jpg" style="width:80.0%" />
 <figcaption>
 Resulting layout values.
@@ -1260,11 +800,11 @@ Resulting layout values.
 </figure>
 <p>After you have customized the shown values <strong>remember to save by pressing the exit button</strong>. The new configuration will result as shown in the figure: the first data will be the one displayed in the foreground at the center of the page, while all the other ones will be listed in the left side table in the order you specified in the settings page.</p>
 <h4 id="choosing-the-starting-page">Choosing the starting page</h4>
-<p>You can choose which page will be the first one to show when you leave the dashboard page. To do that press the icon to cycle through all available pages until you find the one you want.</p>
-<p>In the image below the user has selected the battery page, so when leaving the dashboard page ToM+ will show it first.<br />
+<p>You can choose which page will be the first one to show when you leave the dashboard page. To do that press the icon to cycle through all available pages until you find the one you want. Remember that this configuration is ignored in ToM+ because the dashboard page will always be the displayed starting one. So, this only work for standard ToM.<br />
+In the image below the user has selected the battery page, so when leaving the dashboard page ToM+ will show it first.<br />
 </p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page1_bright.jpg" style="width:80.0%" />
+<figure>
+<img src="figures/settings_page1_bright.jpg" style="width:70.0%" />
 <figcaption>
 Customizing start page and brightness.
 </figcaption>
@@ -1276,8 +816,8 @@ Customizing start page and brightness.
 <p>ToM+ has a specific page to display more specific charging data (Section <a href="#sec:charging_page" data-reference-type="ref" data-reference="sec:charging_page">3.9</a>). You can choose whether to keep it enabled (<em>trust me, it’s worth it!</em>) or disabled.</p>
 <p>Tap or slide the button on the left to choose between ON and OFF. When the sliding button is set to ON the ToM will boot up and load the charging page when your Twizy is charging otherwise, in the OFF state it will be switched off while charging. To save your edits press the bottom right corner exit button.<br />
 </p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page1_charge.jpg" style="width:80.0%" />
+<figure>
+<img src="figures/settings_page1_charge.jpg" style="width:70.0%" />
 <figcaption>
 Customizing charging page and battery kWh.
 </figcaption>
@@ -1286,8 +826,8 @@ Customizing charging page and battery kWh.
 <p>You can set your battery capacity in kWh, which is useful if you have a Twizy with a different battery than the standard one. This will help ToM+ to calculate the remaining range more accurately. You can adjust the value by 0.1 kWh steps by pressing on the <code>-</code> or <code>+</code> buttons, and the change will be applied immediately. Make sure to <strong>save your new configuration</strong> by pressing the bottom right corner exit button.</p>
 <h4 id="calibrating-gyroscope-module">Calibrating gyroscope module</h4>
 <p>If you figure out that gyroscope inclination data could be possibly wrong try pressing the “CALIBRATE” button which will perform a gyroscope calibration. Make sure you are <strong>on a plain surface</strong> with your Twizy before doing this operation otherwise your inclination data would be even worse. The process is shown down here:</p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page1_calibrate.jpg" style="width:80.0%" />
+<figure>
+<img src="figures/settings_page1_calibrate.jpg" style="width:70.0%" />
 <figcaption>
 Adjusting gyroscope calibration.
 </figcaption>
@@ -1299,7 +839,7 @@ Adjusting gyroscope calibration.
 <h3 id="second-settings-page">Second settings page</h3>
 <p>This second settings page is about some advanced settings about the charging process. To access it press the circled button in the top right corner of the first settings page and press it again to navigate to the first settings page.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/settings_page2.jpg" style="width:80.0%" />
 <figcaption>
 Second settings page.
@@ -1309,8 +849,8 @@ Second settings page.
 <p>You can choose the maximum charge level of your Twizy battery, which is useful if you want to limit the power absorbed by the battery to increase its lifetime or for other purposes. The level <em>‘0’</em> means the limiter is disabled, while the level <em>‘1’</em> to <em>‘7’</em> means will use the corresponding charge level up to the maximum available.</p>
 <p>To increase or decrease the level press on the <code>-</code> or <code>+</code> buttons. The change will be applied to the current charge if already charging or to the next charge if not.<br />
 </p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page2_lvl.jpg" style="width:60.0%" />
+<figure>
+<img src="figures/settings_page2_lvl.jpg" style="width:50.0%" />
 <figcaption>
 Changing charge level.
 </figcaption>
@@ -1318,8 +858,8 @@ Changing charge level.
 <h4 id="manual-control-of-expansion-pin1">Manual control of expansion PIN1</h4>
 <p>Some users reported that would be useful to have a manual control of the expansion PIN1, which is normally used to control an auxiliary charger. So, when needed, you can manually control the expansion PIN1 by pressing the ON/OFF button. The change will be applied as soon as you press the bottom right corner exit button.<br />
 </p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page2_stop.jpg" style="width:80.0%" />
+<figure>
+<img src="figures/settings_page2_stop.jpg" style="width:70.0%" />
 <figcaption>
 Manual control of expansion PIN1 and stop charge level.
 </figcaption>
@@ -1330,8 +870,8 @@ Manual control of expansion PIN1 and stop charge level.
 <h4 id="making-a-max-parameters-charge">Making a max parameters charge</h4>
 <p>You can choose to make a charge with no power and SOC limits, which is useful if you want once in a while to balance the battery cells. You can press the button to start the max parameters charge, which will be applied to the current charge if already charging or to the next charge if not.<br />
 </p>
-<figure data-latex-placement="H">
-<img src="figures/settings_page2_max.jpg" style="width:80.0%" />
+<figure>
+<img src="figures/settings_page2_max.jpg" style="width:70.0%" />
 <figcaption>
 Max parameters charge and abort charging process.
 </figcaption>
@@ -1341,66 +881,26 @@ Max parameters charge and abort charging process.
 </p>
 <h3 id="the-right-side-menu">The right side menu</h3>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/SetupRed1.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/SetupRed1.png" style="height:8mm" alt="image" /> <strong>Settings page (1 or 2)</strong><br />
+Shows in which settings page you are. Click to switch.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/WifiBianco.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/WifiBianco.PNG" style="height:8mm" alt="image" /> <strong>WiFi settings page</strong><br />
+Change page to the WiFi settings. (Section <a href="#sec:wifi_settings" data-reference-type="ref" data-reference="sec:wifi_settings">4.1</a>)</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 55%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/MQTTBianco.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/MQTTbianco.PNG" style="height:8mm" alt="image" /> <strong>MQTT settings page</strong><br />
+Change page to the MQTT settings. (Section <a href="#sec:MQTT" data-reference-type="ref" data-reference="sec:MQTT">4.2</a>)</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/ExitIcon2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/ExitIcon2.png" style="height:8mm" alt="image" /> <strong>Save and exit button</strong><br />
+Save changes and exit to the last page.</p>
 </div>
 <h1 id="advanced-tom-configurations">Advanced ToM+ configurations</h1>
 <h2 id="sec:wifi_settings">The WiFi settings page</h2>
 <p>Since the second firmware release, your ToM+ can now connect to the Internet by a Wi-Fi on board module. This will allow you to view your Twizy real time data if combined with MQTT protocol which will be dealt in Section <a href="#sec:MQTT" data-reference-type="ref" data-reference="sec:MQTT">4.2</a>.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/wifi_settings_3d.png" style="width:80.0%" />
 <figcaption>
 The WiFi settings page.
@@ -1423,54 +923,24 @@ You won’t need to manually check your Twizy charging state anymore, because th
 When you tap on a table cell, either SSID or key, ToM+ will open a keyboard page where you can type in your data. Pressing OK will confirm the typed string and will take you back to the Wi-Fi settings page. We will discuss the keyboard page in Section <a href="#sec:keyboard_page" data-reference-type="ref" data-reference="sec:keyboard_page">4.3</a>.<br />
 By now you are able to set <strong>four different connection profiles</strong> with four pairs of SSID and password. If you don’t set any profile but the Wi-Fi slider are enabled ToM+ will still perform a Wi-Fi scan every two minutes trying to find public connection without password protection and then it will try to connect. Press the bottom <strong>right arrow button to save</strong>.<br />
 The fourth WiFi connection profile is special, because the <strong>“KEY 4”</strong> field is used both as a standard password field for the last SSID and to change the default webserver password, as will be discussed in Section <a href="#sec:web_change_password" data-reference-type="ref" data-reference="sec:web_change_password">4.4.3</a>.</p>
-<p>In addition, there are some special codes you can enter in this field to perform some secret configuration. These codes are case sensitive and won’t affect your <strong>“KEY 4”</strong> field if written correctly, since ToM+ uses them as commands only. You can type <strong>GIVEMEDF!</strong> (exactly as wrote here, with underscore and exclamation mark too) to <em>show DF error numbering and error decription</em> both in display and webUI.<br />
+<p>In addition, there are some special codes you can enter in this field to perform some secret configuration. These codes are case sensitive and won’t affect your <strong>“KEY 4”</strong> field if written correctly, since ToM+ uses them as commands only. You can type <strong>GIVE_ME_DF!</strong> (exactly as wrote here, with underscore and exclamation mark too) to <em>show DF error numbering and error decription</em> both in display and webUI.<br />
 <strong>REMEMBER!</strong> The commands are executed by ToM+ only if they are entered from this WiFi settings page, not from the webUI discussed later. In addition, since the origin of DF number is not clear, enabling this function is up to you and under your responsibility.</p>
 <h3 id="sec:check_wifi_connection">Check WiFi connection</h3>
 <p>To check if your ToM+ is connected to the Internet via Wi-Fi the process is very simple. In all pages there is the WiFi icon (dealt in Section <a href="#sec:status_icon_bar" data-reference-type="ref" data-reference="sec:status_icon_bar">3.3.3</a>) which shows its status.</p>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Tray_WiFiOff.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Tray_WiFiOff.png" style="height:8mm" alt="image" /> <strong>WiFi is off</strong><br />
+ToM+ is not connected and won’t publish any data.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Tray_WiFi.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Tray_WiFi.png" style="height:8mm" alt="image" /> <strong>WiFi is on</strong><br />
+ToM+ is connected and will publish data if MQTT is connected.</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 56%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Tray_WiFi.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Tray_WiFi.png" style="height:8mm" alt="image" /> <strong>WiFi scan in progress</strong><br />
+If blinking, ToM+ is currently scanning for available Wi-Fi networks.</p>
 </div>
 <p>If you want to get more specific info about whether or not your ToM+ is connected to any network, you can check additional fields in the Wi-Fi settings page on the bottom right corner, as shown in the image below.</p>
-<figure id="fig:wifi_bottom_line" data-latex-placement="H">
+<figure id="fig:wifi_bottom_line">
 <img src="figures/wifi_bottom_line.png" style="width:70.0%" />
 <figcaption>
 The WiFi bottom grid info.
@@ -1485,7 +955,7 @@ The second sliding button is to enable <strong>Wi-Fi when driving</strong>. This
 As already mentioned to <em>save your changes</em> you need to press the bottom right arrow button. If you don’t do this, your changes will be lost when you leave the page.</p>
 <h2 id="sec:MQTT">The MQTT settings page</h2>
 <p>If you have already took a look at the Wi-Fi Section <a href="#sec:wifi_settings" data-reference-type="ref" data-reference="sec:wifi_settings">4.1</a>, you would probably now know that MQTT is needed to access to your data remotely and this section will show you how to set up it correctly and how does the ToM+ interface deal with this protocol.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_settings_page.png" style="width:80.0%" />
 <figcaption>
 The MQTT settings page.
@@ -1505,21 +975,21 @@ Unless you have a self-hosted broker server (as I do), or you already know one t
 <h3 id="sec:free_broker">Setting up MQTT free broker</h3>
 <p><em>Disclaimer</em>: Take your time while doing this process because for not expert users may take some more minutes and be sure to <strong>note down your configuration</strong> parameters.<br />
 First of all choose your MQTT broker provider, I personally advice Maqiatto, since it’s free, intuitive and easy to use. So let’s visit the official website tutorial page: <a href="https://www.maqiatto.com/examples" class="uri">https://www.maqiatto.com/examples</a>. Now we should see a page like the one shown here:</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_step1.png" style="width:100.0%" />
 <figcaption>
 Step 1: Press “CREATE ACCOUNT” button.
 </figcaption>
 </figure>
 <p>As the official guide says, you need to have an account in order to create your MQTT broker. So let’s press the top right circled <strong>“Create Account”</strong> button and create one. You will be redirected to this page (<a href="https://www.maqiatto.com/signup" class="uri">https://www.maqiatto.com/signup</a>) where you will have to fill in your personal data.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_step2.png" style="width:100.0%" />
 <figcaption>
 Step 2: Fill in your personal data.
 </figcaption>
 </figure>
 <p>After filling in all the form fields press the <strong>“Signup”</strong> green button and wait until we get this page (<a href="https://www.maqiatto.com/configure" class="uri">https://www.maqiatto.com/configure</a>) popping up a successful registration message as shown in the image down here:</p>
-<figure id="sec:free_broker_add_topics" data-latex-placement="H">
+<figure id="sec:free_broker_add_topics">
 <img src="figures/mqtt_step3.png" style="width:100.0%" />
 <figcaption>
 Step 3: Add IN/OUT topics.
@@ -1528,7 +998,7 @@ Step 3: Add IN/OUT topics.
 <p>From this page you can manage your available topics (refer to Section <a href="#sec:brief_mqtt" data-reference-type="ref" data-reference="sec:brief_mqtt">4.2.1</a>) and creating new ones as well. So let’s create our IN and OUT topic for sending and receiving ToM data. As we can see, there’s a fixed prefix (your email) since free users have this limitation, but it isn’t a problem at all.<br />
 In the blank text box after the “/” symbol we should put the name we want to give to our topics. Choose it carefully and make sure it is clear and easy for you to remember. For instance I will call the input topic <strong>TOMin</strong> and the output topic <strong>TOMout</strong>, but you can choose the name you prefer.<br />
 For the first topic, type <strong>TOMin</strong> and press the <strong>“+ Add Topic”</strong> blue button as I did above. If the operation ends up correctly then a green popup message will show, saying <strong>“Topic was added for this user”</strong> and a new records will appear in the <em>“Available Topics”</em> list that was empty before. Now repeat the process for the <strong>TOMout</strong> topic as well and check again if the topic was successfully created. Before this process the <em>“Available Topics”</em> list was empty, but now we can see our two topics in the list and we can delete them if needed.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_step4.png" style="width:80.0%" />
 <figcaption>
 Step 4: Change your broker password.
@@ -1537,7 +1007,7 @@ Step 4: Change your broker password.
 <p><em>This step is suggested but optional</em>. At this point the broker password is the same of your Maqiatto account and it is not secure at all. But if you don’t want to change it or you don’t care, you can skip this step and go to the next one.<br />
 So let’s take some time to make the broker secure and protected from unwanted access. The second part of this page (<a href="https://www.maqiatto.com/configure" class="uri">https://www.maqiatto.com/configure</a>) allows you to change your broker password. Just type the new one in the <strong>“New MQTT Password”</strong> text field and then press the <strong>“Change Password”</strong> blue button.</p>
 <p>If everything goes well, a green popup message will show up saying <strong>“Broker user password was updated”</strong>. The change username button is greyed out because you can’t change your username unless you are a premium user.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_step5.png" style="width:70.0%" />
 <figcaption>
 Step 5: Note down the port number.
@@ -1546,7 +1016,7 @@ Step 5: Note down the port number.
 <p>In the last section of the configuration page (<a href="https://www.maqiatto.com/configure" class="uri">https://www.maqiatto.com/configure</a>) there are the <strong>“Port Management”</strong> parameters. Note down the MQTT TCP Port which is usually set to <strong>1883</strong> (just to be sure) because it’s the standard well-known port number over the Internet for MQTT protocol. Now the MQTT broker is ready to be used and we can move on to the next step, which is configuring ToM+ with the broker parameters.</p>
 <h3 id="sec:mqtt_connection">Connect ToM+ to MQTT broker</h3>
 <p>Now that it’s clear what MQTT (Section <a href="#sec:brief_mqtt" data-reference-type="ref" data-reference="sec:brief_mqtt">4.2.1</a>) is and we have set up our personal broker (Section <a href="#sec:free_broker" data-reference-type="ref" data-reference="sec:free_broker">4.2.3</a>) let’s see where on the display we can connect ToM+ with our freshly created broker.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_connect1.png" style="width:80.0%" />
 <figcaption>
 MQTT broker connection parameters.
@@ -1557,7 +1027,7 @@ The first thing to specify is your <strong>broker address</strong>. In the examp
 <p>Then it’s time to specify the <strong>port number</strong> where the MQTT service is running. Unless you have set it to a different number manually the MQTT port will always be <em>1883</em>.</p>
 <p>Next we have the <strong>user</strong> field, which is the username that ToM+ will use to authenticate when connecting to the broker. Since the pair of username and password is unique to you, this will prevent unwanted user to have access to your private broker. In your case, the user is your Maqiatto account e-mail, written like <em>youremail@example.com</em>.</p>
 <p>Afterwards we need to specify the <strong>password of the broker</strong> which can be different from the one of your Maqiatto account if you chose to change it when suggested in Section <a href="#sec:free_broker" data-reference-type="ref" data-reference="sec:free_broker">4.2.3</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_connect2.png" style="width:80.0%" />
 <figcaption>
 MQTT ToM+ publishing parameters.
@@ -1571,7 +1041,7 @@ To <strong>save your changes</strong> you need to press the bottom right arrow b
 </p>
 <h3 id="sec:enable_disable_mqtt">Enable/Disable MQTT features</h3>
 <p>If you want to temporarily or permanently disable the publishing of data with MQTT protocol press or slide on the left slider called <strong>“PUBLISH”</strong> in the image down here. From then on ToM+ won’t publish Twizy data via MQTT until you enable it again.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_connect3.png" style="width:80.0%" />
 <figcaption>
 MQTT bottom sliders.
@@ -1581,7 +1051,7 @@ MQTT bottom sliders.
 </p>
 <h3 id="check-tom-mqttconnection">Check ToM+ MQTTconnection</h3>
 <p>Near the two sliding buttons, there’s a small <strong>“STATUS”</strong> label which holds wheter the MQTT connection is working or not. When ToM+ is connected to the MQTT specified broker, you will see a <em>“CONNECTED”</em> text. When there’s a problem with the broker connection or Wi-Fi is disabled, as we saw in Section <a href="#sec:enable_disable_wifi" data-reference-type="ref" data-reference="sec:enable_disable_wifi">4.1.4</a>, MQTT won’t work properly and a <em>“DISCONNECTED”</em> message appears as in the image below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/mqtt_status.png" style="width:80.0%" />
 <figcaption>
 MQTT status field.
@@ -1592,15 +1062,15 @@ MQTT status field.
 </p>
 <h2 id="sec:keyboard_page">The Keyboard page</h2>
 <p>When you tap on a table cell in the Wi-Fi or MQTT settings page, ToM+ will open a keyboard page where you can type in your data. The keyboard page is very intuitive and easy to use. You can switch between three different charsets by pressing the <strong>“1/3”</strong> button on the bottom left corner of the keyboard.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/keyboard_page1.jpg" />
+<figure>
+<img src="figures/keyboard_page1.jpg" style="width:100.0%" />
 <figcaption>
 First charset: Letters.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/keyboard_page1_caps.jpg" />
+<img src="figures/keyboard_page1_caps.jpg" style="width:100.0%" />
 <figcaption>
 First charset: Uppercase letters.
 </figcaption>
@@ -1610,15 +1080,15 @@ First charset: Uppercase letters.
 </figcaption>
 </figure>
 <p>In the <strong>first charset</strong>, you can type letters in lowercase or uppercase by pressing the shift button circled in yellow in the first image. When you type something it will appear in the text field on the top of the keyboard. If you want to delete a character just press the backspace button.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/keyboard_page2.jpg" />
+<figure>
+<img src="figures/keyboard_page2.jpg" style="width:100.0%" />
 <figcaption>
 Second charset: Symbols.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/keyboard_page3.jpg" />
+<img src="figures/keyboard_page3.jpg" style="width:100.0%" />
 <figcaption>
 Third charset: Numbers and more.
 </figcaption>
@@ -1631,7 +1101,7 @@ Third charset: Numbers and more.
 When you are done typing, press the <strong>OK</strong> button to confirm your input and return to the previous MQTT or WiFi settings page, where the edited field will be updated.</p>
 <h3 id="the-number-only-keyboard">The number-only keyboard</h3>
 <p>In some fields, such as the MQTT publish frequency, only numbers are allowed. In this case, ToM+ will open a number-only keyboard page as shown in the image below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/keyboard_num_only.jpg" style="width:80.0%" />
 <figcaption>
 Number-only keyboard.
@@ -1642,7 +1112,7 @@ Number-only keyboard.
 <p>The web server is a new feature introduced with the second firmware release. It allows you to access your ToM+ settings and data remotely from any device with a web browser, such as your smartphone, tablet, or PC. This is particularly useful for managing standard and <strong>advanced configurations</strong> that aren’t available on the ToM+ display.</p>
 <p>In addition, you can also use the web server to set up <strong>WiFi and MQTT</strong> much more easily than using the ToM+ display with the keyboard page only (Section <a href="#sec:keyboard_page" data-reference-type="ref" data-reference="sec:keyboard_page">4.3</a>).<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/landing_page.png" style="width:46.0%" />
 <figcaption>
 Landing page of the web server.
@@ -1652,172 +1122,52 @@ Landing page of the web server.
 <p>In the landing page shown above, you will see twelve buttons that give you access to different pages of the web server. Here I will give a quick overview of the functions available on each page and then in the next paragraphs they will be all deepen more. In these section, the icons are used as a visual aid only:<br />
 </p>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/BatteryInfo2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/BatteryInfo2.png" style="height:8mm" alt="image" /> <strong>Data monitor</strong><br />
+Here you can monitor your Twizy data in real time, organized in tables just like on the ToM+ display pages (Section <a href="#sec:web_data_monitor" data-reference-type="ref" data-reference="sec:web_data_monitor">4.4.4</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Street0Ok_v2.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Street0Ok_v2.png" style="height:8mm" alt="image" /> <strong>Trip history</strong><br />
+Here you can check each recorded trip data (1 to 5) and the last twenty trips, the same as on the ToM+ display (Section <a href="#sec:web_trip_history" data-reference-type="ref" data-reference="sec:web_trip_history">4.4.5</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 43%" />
-<col style="width: 54%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Tray_WiFiOff.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Tray_WiFiOff.png" style="height:8mm" alt="image" /> <strong>Network settings</strong><br />
+Here you can set up your Wi-Fi connection profiles and MQTT broker parameters, just like on the ToM+ display (Section <a href="#sec:web_network_settings" data-reference-type="ref" data-reference="sec:web_network_settings">4.4.6</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Pin1.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Pin1.png" style="height:8mm" alt="image" /> <strong>Expansion settings</strong><br />
+Here you can configure the expansion connector pins and choose the behavior for the right wiper stalk button (Section <a href="#sec:web_expansion_settings" data-reference-type="ref" data-reference="sec:web_expansion_settings">4.4.7</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /> <strong>Alarm Triggers</strong><br />
+Here you can view or set up alarms based on ToM+ data and choose the action to be executed when an alarm triggers (Section <a href="#sec:web_alarm_triggers" data-reference-type="ref" data-reference="sec:web_alarm_triggers">4.4.8</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Alarm.PNG" style="height:8mm" alt="image" /> <strong>Alarms log</strong><br />
+Here you can view and clear the history of the last 21 alarms trigger and their details, such as date and time (Section <a href="#sec:web_alarms_log" data-reference-type="ref" data-reference="sec:web_alarms_log">4.4.9</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Swap.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Swap.png" style="height:8mm" alt="image" /> <strong>OTA Update &amp; Prefs</strong><br />
+Here you can update the ToM+ firmware via OTA method and backup/restore your ToM+ preferences (Section <a href="#sec:web_ota_update" data-reference-type="ref" data-reference="sec:web_ota_update">4.4.10</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Swap.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Swap.png" style="height:8mm" alt="image" /> <strong>Advanced Info &amp; Sets</strong><br />
+Here you can view advanced information about your Twizy battery and configure miscellaneous settings (Section <a href="#sec:web_advanced_info" data-reference-type="ref" data-reference="sec:web_advanced_info">4.4.11</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/CEta.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/CEta.png" style="height:8mm" alt="image" /> <strong>Charging Prefs &amp; Log</strong><br />
+Here you can set up charging preferences, abort charge on the fly, and view or clear the last 15 charging logs (Section <a href="#sec:web_charging_prefs" data-reference-type="ref" data-reference="sec:web_charging_prefs">4.4.12</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Timer.PNG" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Timer.PNG" style="height:8mm" alt="image" /> <strong>Time &amp; Date</strong><br />
+Here you can set the time and date of your ToM+ and choose the time zone using POSIX TZ strings or synchronize with WiFi (Section <a href="#sec:web_time_date" data-reference-type="ref" data-reference="sec:web_time_date">4.4.13</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 38%" />
-<col style="width: 59%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Kmh.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Kmh.png" style="height:8mm" alt="image" /> <strong>BigToM / ToM+ Sets</strong><br />
+Here you can configure some dashboard parameters, such as the scale of the power bar or setting up a speed limit (Section <a href="#sec:web_btom_tom_sets" data-reference-type="ref" data-reference="sec:web_btom_tom_sets">4.4.14</a>).</p>
 </div>
 <div class="tcolorbox">
-<table style="width:98%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><img src="icons/Error.png" style="height:8mm" alt="image" /></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img src="icons/Error.png" style="height:8mm" alt="image" /> <strong>Diagnostic</strong><br />
+Here you can view DTC/DF numbers and the descriptions of your Twizy errors and clear the logs if needed (Section <a href="#sec:web_diagnostic" data-reference-type="ref" data-reference="sec:web_diagnostic">4.4.15</a>).</p>
 </div>
 <h3 id="sec:web_server_access">Access the web server</h3>
 <p>ToM+ allows you to connect to its web server page in two ways, and they are both useful in different situations. Before we start, bear in mind that an <strong>IP address</strong> it’s basically the numeric name of your device on a network (e.g. <em>192.168.1.100</em>).</p>
@@ -1829,14 +1179,14 @@ Landing page of the web server.
 <h3 id="sec:web_data_monitor">Data monitor page</h3>
 <p>As said in the introduction, this page lists all available ToM+ data, organized into seven different tables, each of which contains only the data specified in its header. The data distribution is the same used in Section <a href="#sec:icon_list" data-reference-type="ref" data-reference="sec:icon_list">3.1</a> and can’t be modified.</p>
 <p>These values are <strong>updated every 10 seconds</strong> and are coupled with their measure unit. Don’t worry for your privacy because your data travels packed in a particular packet structure that is difficult to sniff or crack. In addition, the web server does not use any external services or MQTT for the monitoring so that your data remains private and safe. The page is fully generated directly by the black box and doesn’t undergo any further processing.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/monitor_page1.png" style="width:100.0%" />
 <figcaption>
 Data monitor page — top tables.
 </figcaption>
 </figure>
 <p>In the second part of the page, there are the last three tables which contain dashboard data, expansion port data and the last one holds all the battery info voltages and temperatures. Press the <strong>“HOME”</strong> green button pointed by the red arrow to return to the landing page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/monitor_page2.png" style="width:100.0%" />
 <figcaption>
 Data monitor page — bottom tables.
@@ -1844,14 +1194,14 @@ Data monitor page — bottom tables.
 </figure>
 <h3 id="sec:web_trip_history">Trip history page</h3>
 <p>This holds the values of the trip page previously discussed in Section <a href="#sec:trip_page" data-reference-type="ref" data-reference="sec:trip_page">3.6</a>. It can store up to 5 different sets of data and, even if display shown data are limited, the web server page will show them all. The first table shows trips, each organized into five rows and the headers of each record are listed in Section <a href="#sec:icon_list" data-reference-type="ref" data-reference="sec:icon_list">3.1</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/trip_page1.png" style="width:100.0%" />
 <figcaption>
 Trip history page — Trip data.
 </figcaption>
 </figure>
 <p>The second table shows the last twenty trips (from the most recent), with the same headers as the first table. You can get back to the start page pressing the <strong>“HOME”</strong> green button located just below the second table.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/trip_page2.png" style="width:100.0%" />
 <figcaption>
 Trip history page — Trip history.
@@ -1860,14 +1210,14 @@ Trip history page — Trip history.
 <h3 id="sec:web_network_settings">Network settings page</h3>
 <p>This page allows you to configure Wi-Fi profiles and MQTT broker without struggling with the ToM+ display keyboard. The page is split in two main tables, one for Wi-Fi (Section <a href="#sec:wifi_settings" data-reference-type="ref" data-reference="sec:wifi_settings">4.1</a>) and the other for MQTT settings (Section <a href="#sec:MQTT" data-reference-type="ref" data-reference="sec:MQTT">4.2</a>).<br />
 As you can see in the image the first one contains all the four profiles that were previously set on ToM+, or if not, their default values. The same is for passwords, that are not visible until you press the “O” button next to the one you want to see. Pressing it again will hide the password. Here you can also change the Wi-Fi password for the Access Point (Section <a href="#sec:web_change_password" data-reference-type="ref" data-reference="sec:web_change_password">4.4.3</a>).</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/wifi_page1.png" style="width:100.0%" />
 <figcaption>
 Network settings page — WiFi table.
 </figcaption>
 </figure>
 <p>The two check boxes do the same functions as the two sliding buttons in ToM+ WiFi settings page. To know what they are used for, refer to Section <a href="#sec:enable_disable_wifi" data-reference-type="ref" data-reference="sec:enable_disable_wifi">4.1.4</a>. After any change, press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/wifi_page3.png" style="width:100.0%" />
 <figcaption>
 Network settings page — WiFi status table.
@@ -1875,7 +1225,7 @@ Network settings page — WiFi status table.
 </figure>
 <p>If your ToM+ is connected to a network, a small table will appear below the one just discussed and the rows contain three main information: the SSID, ToM+ IP address and the MAC address. These data can be found on the ToM+ display as well, in the Wi-Fi settings page as previously shown in Figure <a href="#fig:wifi_bottom_line" data-reference-type="ref" data-reference="fig:wifi_bottom_line">4.1</a>.<br />
 The second main table, instead holds the MQTT broker settings, as they were previously configured on ToM+ display, or if not, default values (<em>e.g. “broker.address”</em>). You can easily change them manually from this web server page, that is much more comfortable than using the ToM+ display keyboard. Check below in the image how this table may look once configured.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/wifi_page2.png" style="width:100.0%" />
 <figcaption>
 Network settings page — MQTT table.
@@ -1884,13 +1234,13 @@ Network settings page — MQTT table.
 <p>The two check boxes do the same functions as the two sliding buttons in ToM+ MQTT settings page. To know what they are used for, refer to Section <a href="#sec:enable_disable_mqtt" data-reference-type="ref" data-reference="sec:enable_disable_mqtt">4.2.5</a>. If your ToM+ is connected to the MQTT broker, the table header will have a <strong>“(CONNECTED!)”</strong> text.<br />
 After any change, press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page. At the end of this page, pointed by a red arrow in the image, there’s the <strong>“HOME”</strong> green button to return to the landing page.</p>
 <h3 id="sec:web_expansion_settings">Expansion settings page</h3>
-<p>This page holds the configuration for PIN1 and PIN2 of the expansion connector, as well as the configuration for the right wiper stalk button. It can be really useful if you like customizing stuff and adding your personal touch to your ToM+. The pin-out of the expansion connector is shown in Figure <a href="#fig:expansion_pinout" data-reference-type="ref" data-reference="fig:expansion_pinout">1.1</a>. Since they are general input/output pins you can choose the mode of each one depending on your needs.<br />
+<p>This page holds the configuration for PIN1 and PIN2 of the expansion connector, as well as the configuration for the right wiper stalk button. It can be really useful if you like customizing stuff and adding your personal touch to your ToM+. The pin-out of the expansion connector is shown in Figure <a href="#fig:expansion_pinout" data-reference-type="ref" data-reference="fig:expansion_pinout">1.2</a>. Since they are general input/output pins you can choose the mode of each one depending on your needs.<br />
 If you choose the <strong>“INPUT”</strong> mode, then that line will be listening to the signal specified in the next field, and this can be really useful when setting a really specific alarm, but we will discuss this later. On the other hand, if you select the <strong>“OUTPUT”</strong> mode ToM+ will transmit the signal specified in the next field, which can be HIGH (5V) or LOW (0V), when an alarm triggers. But as said before, it will be depth in Section <a href="#sec:web_alarm_triggers" data-reference-type="ref" data-reference="sec:web_alarm_triggers">4.4.8</a>.<br />
 Since the most recent firmware releases, new modes other than INPUT and OUTPUT have been added to the expansion PINs. Let’s dig into them:<br />
 </p>
 <ul>
 <li><p><strong>IR CONTROLLER</strong>: This mode allows ToM+ to be controlled by an infrared remote.</p></li>
-<li><p><strong>KEY+ CONTROLLER</strong>: This mode allows you to control your ToM+ via a rotational infrared remote. For these two first modes an additional configuration table will appear.</p></li>
+<li><p><strong>KEY+ CONTROLLER</strong>: This mode allows you to control your ToM+ via a rotational wireless remote. For these two first modes an additional configuration table will appear.</p></li>
 <li><p><strong>SERIAL TX</strong>: Allows you to configure a serial TX line (still not implemented).</p></li>
 <li><p><strong>SERIAL RX</strong>: Allows you to configure a serial RX line (still not implemented).</p></li>
 <li><p><strong>CTRL BUTTON</strong>: This mode allows you to use the right wiper stalk button as a control button for your ToM+ gestures.</p></li>
@@ -1899,7 +1249,7 @@ Since the most recent firmware releases, new modes other than INPUT and OUTPUT h
 <p>Both in <strong>“OUTPUT”</strong> and <strong>“INPUT”</strong> mode, you will need first of all to choose between <em>“Active High”</em> or <em>“Active Low”</em>. When an alarm triggers a LOW/HIGH signal is sent to the PIN chosen as the alarm output (either PIN1 or PIN2).</p>
 <p>If you select <em>“Active High”</em>, the signal sent is HIGH (5V) and normally is held to LOW (0V).</p>
 <p>If you select <em>“Active Low”</em>, the signal sent is LOW (0V) and normally is held to HIGH (5V).</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/expansion_page1.png" style="width:100.0%" />
 <figcaption>
 Expansion settings page — PIN1 table.
@@ -1918,7 +1268,7 @@ After any change, press the <strong>“SAVE”</strong> button to save your chan
 <h4 id="standard-input-mode">Standard INPUT mode</h4>
 <p>As you can see in the image below, when selecting the <strong>“INPUT”</strong> mode, no additional tables will appear. This mode heavily relies on alarm configuration and triggers, so plese refer to Section <a href="#sec:web_alarm_triggers" data-reference-type="ref" data-reference="sec:web_alarm_triggers">4.4.8</a>. We chose <strong>“INPUT”</strong> mode in the second table, that works the same but it’s intended for PIN2 of the expansion connector.</p>
 <p>After any change, press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/expansion_page3.png" style="width:100.0%" />
 <figcaption>
 Expansion settings page — PIN2 table.
@@ -1926,15 +1276,15 @@ Expansion settings page — PIN2 table.
 </figure>
 <h4 id="ir-controller-mode">IR CONTROLLER mode</h4>
 <p>First of all you will need an IR receiver (either a sensor or a module like the one in the first image) to be plugged in one of the expansion board PINs. This mode is intended to be used with a general IR remote, but the one I personally suggest is the one shown in the second image below, specially designed to be put on the steering wheel.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/ir_receiver.jpg" />
+<figure>
+<img src="figures/ir_receiver.jpg" style="width:100.0%" />
 <figcaption>
 IR receiver module.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/ir_controller_photo.jpg" />
+<img src="figures/ir_controller_photo.jpg" style="width:100.0%" />
 <figcaption>
 IR controller steering wheel remote.
 </figcaption>
@@ -1944,7 +1294,7 @@ IR controller steering wheel remote.
 </figcaption>
 </figure>
 <p>When you select the <strong>“IR CONTROLLER”</strong> mode for either PIN1 or PIN2 table, remember to press the <strong>“SAVE”</strong> button to save your changes. Once you saved, the page will reload and an additional table will appear below, you can see it in the image below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ir_settings.png" style="width:80.0%" />
 <figcaption>
 Expansion settings page — IR settings table.
@@ -1953,16 +1303,16 @@ Expansion settings page — IR settings table.
 <p>This table will help you to pair each button of the IR controller with the respective IR code. In the top part of the table there is a little text area that you can use as an <strong>IR code receiver moditor</strong> to test in real-time IR codes of your remote after plugging the IR receiver.<br />
 Using this, you can fill the other fields accordingly. The last one is particularly important and it’s basically the code the remote sends when you are holding down a button. After that, remeber to press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page. Lastly, a useful <strong>“Default”</strong> button is located next to it, to easily revert your changes if needed.</p>
 <h4 id="key-controller-mode">KEY+ CONTROLLER mode</h4>
-<p>This mode is really similar to the one just discussed, but is intended to be used with another type of controller (the one in the picture below). It’s a Bluetooth wireless rotary controller for car audio systems, which performs different actions depending on how fast/slow you are rotating the external ring. And of course it has some more buttons as well in the internal part.<br />
+<p>This mode is really similar to the one just discussed, but is intended to be used with another type of controller (the one in the picture below). It’s a wireless rotary controller for car audio systems, which performs different actions depending on how fast/slow you are rotating the external ring. And of course it has some more buttons as well in the internal part.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/keyp_controller.jpg" style="width:40.0%" />
 <figcaption>
 Bluetooth wireless rotary controller.
 </figcaption>
 </figure>
 <p>When you select the <strong>“KEY+ CONTROLLER”</strong> mode for either PIN1 or PIN2 table, remember to press the <strong>“SAVE”</strong> button to save your changes. Once you saved, the page will reload and an additional table will appear below, you can see it in the image below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/keyp_settings.png" style="width:80.0%" />
 <figcaption>
 Expansion settings page — KEY+ settings table.
@@ -1972,9 +1322,9 @@ Expansion settings page — KEY+ settings table.
 <p>In the image above are shown the default values, ranging from <em>0</em> to <em>3.3V</em> written without the decimal dot symbol. For example, <em>018</em> means <em>0.18V</em> and <em>157</em> is <em>1.57V</em> and so on. ToM+ has a tolerance of <em>0.05V</em> on input values to avoid voltage bouncing.<br />
 After that, remeber to press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page. Lastly, a useful <strong>“Default”</strong> button is located next to it, to easily revert your changes if needed.</p>
 <h4 id="sec:web_wiper_stalk">CTRL BUTTON mode</h4>
-<p>This last table holds the configuration needed to make the provided right <strong>wiper stalk button</strong> (Figure <a href="#fig:wiper_stalk_button" data-reference-type="ref" data-reference="fig:wiper_stalk_button">1.4</a>) work. You can use this button to navigate through all ToM+ UI without using the touch-screen, with these three main <strong>actions</strong>: <em>“Browse items”</em>, <em>“Change page”</em>, <em>“Select-deselect”</em>. To achieve this, there are three type of <strong>button presses</strong>: <em>“Short”</em>, <em>“Medium”</em>, <em>“Long”</em>.<br />
+<p>This last table holds the configuration needed to make the provided right <strong>wiper stalk button</strong> (Figure <a href="#fig:wiper_stalk_button" data-reference-type="ref" data-reference="fig:wiper_stalk_button">1.6</a>) work. You can use this button to navigate through all ToM+ UI without using the touch-screen, with these three main <strong>actions</strong>: <em>“Browse items”</em>, <em>“Change page”</em>, <em>“Select-deselect”</em>. To achieve this, there are three type of <strong>button presses</strong>: <em>“Short”</em>, <em>“Medium”</em>, <em>“Long”</em>.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/expansion_page2.png" style="width:100.0%" />
 <figcaption>
 Expansion settings page — Wiper stalk button table.
@@ -1992,7 +1342,7 @@ Expansion settings page — Wiper stalk button table.
 After any change, press the <strong>“SAVE”</strong> button to save your changes, otherwise they will be lost when you leave the page. At the end of this page, pointed by a red arrow in the image, there’s the <strong>“HOME”</strong> green button to return to the landing page.</p>
 <h3 id="sec:web_alarm_triggers">Alarm triggers page</h3>
 <p>When something happens on ToM+ and you want to get noticed about it, you can choose how to be notified and when in this page. You can have up to <strong>ten alarms</strong> running simultaneously and TOM+ constantly checks the state of each condition. In the image is shown the first table, where you can see currently active alarms.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_page1.png" style="width:100.0%" />
 <figcaption>
 Alarm page — Existing alarms list table.
@@ -2015,7 +1365,7 @@ The third alarm trigger checks the battery SOC and once charge is complete, e.g.
 <p>So, the function of the <strong>“COMMAND”</strong> column is really useful and allows you to embed your ToM+ in your IoT house. See the Appendix <a href="#apx:tasmota" data-reference-type="ref" data-reference="apx:tasmota">7</a> for detailed configurations.<br />
 When you want to remove a specific alarm you will just need to press the <strong>“Remove”</strong> button in its last column.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_page2.png" style="width:100.0%" />
 <figcaption>
 Alarm page — Adding new alarm table.
@@ -2035,15 +1385,15 @@ Let’s take some time to explain all of the possible <strong>ACTION</strong>s.<
 </ul>
 <p> <br />
 </p>
-<figure id="fig:alarm_icons2" data-latex-placement="ht">
+<figure id="fig:alarm_icons2">
 <figure>
-<img src="figures/pop-up.PNG" />
+<img src="figures/pop-up.PNG" style="width:100.0%" />
 <figcaption>
 Pop-up: Battery temp &gt; 89°C.
 </figcaption>
 </figure>
 <figure id="fig:alarm_icons2">
-<img src="figures/alarm_icons.png" />
+<img src="figures/alarm_icons.png" style="width:100.0%" />
 <figcaption>
 Alarm icons (2,3,4 and 5).
 </figcaption>
@@ -2058,7 +1408,7 @@ Finally you can add your alarm by pressing the <strong>“Add to list”</strong
 <h3 id="sec:web_alarms_log">Alarms log page</h3>
 <p>This page stores the last 21 alarm triggers and does the same function as the log page of ToM, as shown in Section <a href="#sec:alarm_log" data-reference-type="ref" data-reference="sec:alarm_log">3.5</a>. You can see and remove any unwanted records as well, by pressing the <strong>“Remove”</strong> button near the one you would like to permanently delete (on ToM+ display too).<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/alarm_log1.png" style="width:60.0%" />
 <figcaption>
 Alarm log page table.
@@ -2072,7 +1422,7 @@ Alarm log page table.
 <p>Another useful field is the <strong>S/N</strong> that stands for Serial Number, that you can find on ToM+ as well as we seen in Figure <a href="#fig:settings_page" data-reference-type="ref" data-reference="fig:settings_page">3.3</a>. The next row is a little more technical and it is strictly related to the OTA (Over-The-Air) update mechanism. <strong>Current ptn</strong> and <strong>Next ptn</strong> refer to the partitions addresses where the firmware is currently stored and where it will be stored while the update is in progress.<br />
 Sometimes firmware patches, like bug fixes or minor stuff, may be released without changing the version number (e.g. 2.4). In these cases, it can be useful knowing which specific binary file is installed, so the next two fields hold its complete name. As you can see, there are two main firmware partitions, <strong>Ota0</strong> and <strong>Ota1</strong>, so that you can have two different versions installed and change between them if needed. Here, the full name is <em>ESP32_Fw24_70_4error12</em> for both.</p>
 <p>The last field is the complete name of the <strong>Special partition</strong> firmware, which is an additional storage used to hold third-party softwares (e.g. the Twizy-cfg tuning software). For more information about tuning your Twizy using Twizy-cfg on ToM+ refer to Appendix <a href="#apx:tuning" data-reference-type="ref" data-reference="apx:tuning">6</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ota_page3.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Update and info table.
@@ -2083,7 +1433,7 @@ OTA Update page — Update and info table.
 <p>If it is a <em>third-party software</em>, be sure to check the <em>“Update to special partition”</em> option and, only after that, press the <strong>“UPDATE”</strong> button. As soon as the update is completed ToM+ will reboot and load the special partition firmware.<br />
 In the <strong>“BOOT OPTIONS”</strong> table instead, once you have loaded the desired firmwares, you can switch bewteen them if needed. Let’s say I’m running ToM+ 2.4 firmware and I want to do some tuning with Twizy-cfg third-party software; I have already loaded both of them in the correct partitions. In order to achieve this, press the <em>“Reboot from special partition”</em> button and wait for ToM+ to reboot, then follow the Appendix <a href="#apx:tuning" data-reference-type="ref" data-reference="apx:tuning">6</a> for more.<br />
 <em>“Reboot from Ota0 partition”</em> and <em>“Reboot from Ota1 partition”</em> buttons are used to change between ToM+ firmware version. Let’s say I’m running ToM+ 2.4 firmware but for some reason I want to get back to the 2.3 version I had before. To do so, press the respective button to reboot from either Ota1 and Ota0. ToM+ will instantly reboot and you will get disconnected to the web interface.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ota_boot.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Boot options table.
@@ -2094,7 +1444,7 @@ OTA Update page — Boot options table.
 This is similar to the blackbox OTA update. So, first of all download the file (with the .tft extension) you want to install on ToM+. Then press the <strong>“Browse…”</strong> button and navigate your device folders until you find the desired file.</p>
 <p>If you are <em>updating the main display</em>, go and press the <strong>“UPDATE LCD”</strong> button. To check the update status, the blue progress bar under the disclaimer box will show chunks copied to the LCD. When it finishes the display will reboot (not the blackbox).</p>
 <p>If you are <em>updating the twin display</em>, be sure to check the <em>“Update AUX LCD”</em> option and, only after that, press the <strong>“UPDATE LCD”</strong> button. As soon as the update is completed the LCD display will reboot and load the desired firmware.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ota_lcd.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — LCD firmware update table.
@@ -2103,14 +1453,14 @@ OTA Update page — LCD firmware update table.
 <h4 id="preferences-and-hw-upgrade">Preferences and HW Upgrade</h4>
 <p>In the next web page section we can manage preferences, which includes WiFi and MQTT configurations, ToM+ pages icon arrangements and even more. So, it is always adviceable to have a <strong>backup before updating</strong>, to avoid entering your passwords again if an update goes wrong. In order to do that, press the <strong>“BACKUP”</strong> button and a file called <em>prefs.ToM</em> will be downloaded on your device. Sometimes a pop-up opens to warn you that this file has a strange extension, hit the <em>Keep</em> button and download it anyway.<br />
 The opposite process is easy as well. Press the <strong>“Browse…”</strong> button and navigate your device folders until you find the preferences file <em>prefs.ToM</em>. To apply the changes press the <strong>“RESTORE”</strong> button and you will be redirected to the landing page as a confirm.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/prefs_page.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Preferences backup table.
 </figcaption>
 </figure>
 <p>This next table is very specific to users of older ToM versions that have now received the password to upgrade their device to ToM+ without changing the black box. If this is your case, please type the password in the text field and press the <strong>“UPGRADE”</strong> button. From now on, your ToM is finally upgraded to ToM+, enjoy!</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/hw_upgrade.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Upgrade hardware table.
@@ -2120,14 +1470,14 @@ OTA Update page — Upgrade hardware table.
 <h3 id="sec:web_advanced_info">Advanced Info &amp; Settings page</h3>
 <p>This page is made for various advanced settings that aren’t available in the ToM+ display settings pages discussed in Section <a href="#sec:settings_page" data-reference-type="ref" data-reference="sec:settings_page">3.10</a> due to space reasons.<br />
 The first flag, <strong>“Disable Auto-dimming”</strong>, can be checked if you don’t like ToM+ LCD display to adapt the brightness when turning on the light beams. Otherwise, you can adjust the <strong>“Dimming brightness (%)”</strong> expressed in percentage (up to 100%), and set by yourself the factor of brightness reduction when the light beams are activated.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/adv_sett_page1.png" style="width:100.0%" />
 <figcaption>
 Advanced Info page — Advanced settings table.
 </figcaption>
 </figure>
 <p>Next, we have the <strong>Warning messages at power-off</strong> subsection, where you can select the reminders (<em>light beam</em> and <em>handbrake</em>) and info (<em>system errors</em> and <em>charge limits</em>) shown on ToM+ shutdown pop-up. It looks like the one shown in the image below, letting you know, for instance, if you forgot to engage the handbrake. The last two check boxes are for future uses, not implemented yet.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/pop-up_finale.png" style="width:50.0%" />
 <figcaption>
 Warning message at power-off.
@@ -2140,7 +1490,7 @@ Then, there is another flag: <strong>“Increase thermal protection threshold”
 <p>The next two values are additional configurations for the ToM+ calculated <strong>Remaining KM</strong>, based on recent consumption sampling. Here you can adjust how often the sampling occurs (default: one per minute) in the <strong>“Remaining KM sampling time (min)”</strong> and how much the last sample affects the total calculation (default: 10%) in the <strong>“Remaining KM sample weight (%)”</strong>.<br />
 Lastly we have the <strong>“Miles to Kilometers”</strong> flag, that helps when your BigToM was made from a mile-based dashboard, but you want km/h as its measure unit. If enabled, ToM+ will perform this conversion for you.</p>
 <p>Please remember to <strong>save your changes</strong> by pressing the <strong>“SAVE”</strong> button at the end of this table. If you don’t do this, your changes will be lost when you leave the page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/adv_info.png" style="width:90.0%" />
 <figcaption>
 Advanced Info page — Advanced info table.
@@ -2148,7 +1498,7 @@ Advanced Info page — Advanced info table.
 </figure>
 <p>The table above holds data about your battery, such as stored capacity, <strong>SOH</strong>, <strong>battery mileage</strong>, total consumed kWh and about charges, such as the number of <em>total</em>, <em>full</em> and <em>partial</em> ones and the <strong>maximum accepted charge power</strong>.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/item_scroll.png" style="width:100.0%" />
 <figcaption>
 Advanced Info page — Items scroll table.
@@ -2165,9 +1515,9 @@ Always remember to save your changes by pressing the <strong>“SAVE”</strong>
 <p>This page is split into two main tables: the first one is used to control the charging process, while the second one holds a list of the last 15 charging with some additional data.</p>
 <h4 id="charging-preferences">Charging preferences</h4>
 <p>Starting from the most useful ones, we have a <strong>“Charging status”</strong> field that holds information about the current status of the car, including <em>220V main</em> and <em>charging process</em> with their ON and OFF flags.</p>
-<p>Just below there is the <strong>“Charge power limit”</strong> box, where you can choose how much power your Twizy can use while charging, ranging from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mi>k</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">0.4 kW</annotation></semantics></math> up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.3</mn><mi>k</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">2.3 kW</annotation></semantics></math> with 7 levels to choose from (select <em>0 to disable the power limit</em>).</p>
+<p>Just below there is the <strong>“Charge power limit”</strong> box, where you can choose how much power your Twizy can use while charging, ranging from <span class="math inline">0.4<em>k</em><em>W</em></span> up to <span class="math inline">2.3<em>k</em><em>W</em></span> with 7 levels to choose from (select <em>0 to disable the power limit</em>).</p>
 <p>In the top right corner there is the <strong>“ABORT CHARGING”</strong> button, that instantly stops gracefully the charging process, just like the one on ToM+ display in the settings page we discusses in Section <a href="#sec:settings_page" data-reference-type="ref" data-reference="sec:settings_page">3.10</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/charging_process.png" style="width:100.0%" />
 <figcaption>
 Charging Preferences page — Charging process control table.
@@ -2187,7 +1537,7 @@ After any change, press the <strong>“SAVE”</strong> button to <em>save your 
 <p>The charging history table holds the last fifteen charging processes along with some useful values to enrich them. As you can see, there is the date and time, along with the <strong>ODO Kilometers</strong> value when the charging started. Next to it, we have how much time the charging took and the <strong>Average Power</strong>, along with the <strong>charged kWh</strong>. Finally we have the <em>init SOC</em> and <em>end SOC</em>, that are the starting and ending percentage.<br />
 The last column holds some additional <strong>Notes</strong> about the charging status, such as how did it stop (either stop SOC reached or manual aborted) or if it’s still going.</p>
 <p>If you want you can manually delete some records too, pressing the <em>X</em> button at the end of the desired record. It is possible to delete all of them at once by pressing the <strong>“CLEAR HISTORY”</strong> button located in the bottom part of the table.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/charging_history.png" style="width:95.0%" />
 <figcaption>
 Charging Preferences page — Charging history table.
@@ -2196,7 +1546,7 @@ Charging Preferences page — Charging history table.
 <p>Press the <strong>“HOME”</strong> green button below the last table to return to the landing page.</p>
 <h3 id="sec:web_time_date">Time &amp; Date page</h3>
 <p>With your ToM+ you can check the current date and time, but how to set it? This page was made for this exact purpose, and holds a single table shown in the image below.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/time_page.png" style="width:100.0%" />
 <figcaption>
 Current Time &amp; Date table.
@@ -2210,20 +1560,20 @@ As always, remember to save your changes pressing the <strong>“SAVE”</strong
 <p>Press the <strong>“HOME”</strong> green button below the table to return to the landing page.</p>
 <h3 id="sec:web_btom_tom_sets">BigToM / ToM+ Settings page</h3>
 <p>In this page you can customize some parameters of you BigToM or ToM+, because this page mainly holds configurations for the <strong>dashboard page</strong>, available only in these two devices.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/btom_page.png" style="width:100.0%" />
 <figcaption>
 BigToM + Settings table.
 </figcaption>
 </figure>
 <p>When replacing your dashboard with a BigToM one, you may have to add or substract some kilometers to the new dashboard ODO to have your original one. That’s because they are stored in the dashboard motherboard. So, the first parameter is the <strong>“ODO kms offset”</strong> field, used to fix this kilometers difference.</p>
-<p>As you may know, dashboard speed indicators are incresed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>k</mi><mi>m</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">3 km/h</annotation></semantics></math> on purpose for safety reasons. If you want to see your real speed, just enable the <strong>“Real speed (not ODO)”</strong> flag in the second row of the table.<br />
-Now let’s have a look at the <strong>“Lock touch while driving”</strong> flag. If active, the touchscreen will be disabled while driving (i.e. speed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math>) for safety reasons.</p>
+<p>As you may know, dashboard speed indicators are incresed by <span class="math inline">3<em>k</em><em>m</em>/<em>h</em></span> on purpose for safety reasons. If you want to see your real speed, just enable the <strong>“Real speed (not ODO)”</strong> flag in the second row of the table.<br />
+Now let’s have a look at the <strong>“Lock touch while driving”</strong> flag. If active, the touchscreen will be disabled while driving (i.e. speed <span class="math inline"> &gt; 0</span>) for safety reasons.</p>
 <p>Next, we have the <strong>Skip welcome animation</strong> flag, that can be enabled if you are bored of seeing the welcome animation when changing from the dashboard to another page.<br />
 Then, there is a section dedicated to the power bar shown in Figure <a href="#fig:dashboard_layout" data-reference-type="ref" data-reference="fig:dashboard_layout">3.1</a> at the top of the dashboard layout. Here you can choose, using the <strong>“Power bar item”</strong> choice box, what value should be shown and used to fill the power bar. There are three available data you can use: <em>Engine Torque</em>, <em>Battery Ampere</em> or <em>Battery kW</em>.</p>
 <p>The two <strong>“Up/Down section scale %”</strong> fields below are used to adjust the range of the power bar and represent the percentage of the maximum/minimum value of the selected data item. In the example image, for the maximum range I put <em>30%</em>.<br />
 In the next section we can enable another cool feature, shown in Figure <a href="#fig:dashboard_layout" data-reference-type="ref" data-reference="fig:dashboard_layout">3.1</a> as well, right below the speed indicator. This is achieved activating the <strong>“Enable alert speed bar”</strong> flag, that has three customizable thresholds, each one corresponding to a color from <em>green</em> to <em>yellow</em> and <em>red</em>.</p>
-<p>The following three fields, <strong>“Speed alert low/medium/high limit”</strong>, are meant to be filled with the respective threshold speed in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>m</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">km/h</annotation></semantics></math> to light up the speed bar with the appropriate colour. In the example, the bar will become yellow when passing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi>k</mi><mi>m</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">50 km/h</annotation></semantics></math> and then red when passing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mi>k</mi><mi>m</mi><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">70 km/h</annotation></semantics></math>. As you may notice, I didn’t want the green bar to show up, so I put the <em>low</em> threshold value the same as the <em>medium</em> one.<br />
+<p>The following three fields, <strong>“Speed alert low/medium/high limit”</strong>, are meant to be filled with the respective threshold speed in <span class="math inline"><em>k</em><em>m</em>/<em>h</em></span> to light up the speed bar with the appropriate colour. In the example, the bar will become yellow when passing <span class="math inline">50<em>k</em><em>m</em>/<em>h</em></span> and then red when passing <span class="math inline">70<em>k</em><em>m</em>/<em>h</em></span>. As you may notice, I didn’t want the green bar to show up, so I put the <em>low</em> threshold value the same as the <em>medium</em> one.<br />
 Last but one, we have the <strong>“3D layout for charging page”</strong> flag, enabled by default, that shows 3D details instead of the standard ToM charging page.</p>
 <p>And finally there is the most recently added feature, called the <strong>Twin ToM</strong> and designed for the original ToM owners, before ToM+ came out. This allows you to use the smaller display along with the new clip-on version, in order to monitor two pages simultaneously. But to make this work you need to enable the last row flag, the <strong>“Enable auxiliary display”</strong> one.</p>
 <p>Then you can select, with the <strong>“Start page”</strong> choice box, a specific page to show on the auxillary display at power on, or simply choose <em>Last shown</em>.<br />
@@ -2233,7 +1583,7 @@ As always, remember to save your changes pressing the <strong>“SAVE”</strong
 <p>This page is composed by one table only and allows you to view more information about the last 10 errors that occured in your Twizy, similar to the ToM+ display page discussed in Section <a href="#sec:error_page" data-reference-type="ref" data-reference="sec:error_page">3.8</a>.</p>
 <p>The shown values are the <strong>“DTC Number”</strong> and, if available, the <strong>“DF Number”</strong> that are unique identifiers for Twizy errors, so that you can search online for it. Next we have the error <strong>“Status”</strong>, such as <em>SAVED</em> if already happened or <em>PRESENT</em>, if it has just occurred.</p>
 <p>To <em>enable DF Numbers</em>, please refer to Section <a href="#sec:add_wifi_profile" data-reference-type="ref" data-reference="sec:add_wifi_profile">4.1.2</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/error_page.png" style="width:100.0%" />
 <figcaption>
 Diagnostic page — Error list table.
@@ -2253,7 +1603,7 @@ Anyway all older firmware versions are still available on the Twizy forum in ToM
 <p>In the next sections will be discussed an alternative way to update, much more time consuming compared to the OTA method already discussed in Section <a href="#sec:web_ota_update" data-reference-type="ref" data-reference="sec:web_ota_update">4.4.10</a>. I personally <strong>suggest the OTA method</strong>, because it’s safer and easier to do if you’re not really into IT and embedded systems.<br />
 If you’re still convinced to upgrade ToM+ firmware with the second method, there are a couple of things you will need in order to complete the update successfully. First of all, you will need a computer and both desktops or laptops are great for this work.</p>
 <p>Later we will see how to connect ToM+ to our computer in order to transfer the new upgrade files on it. The second thing you must get is a micro USB cable, which is the same that is usually used in rechargeable device and older smartphones. You will also need a microSD card with a storage capacity between 8 and 32 GB. Examples are shown in the photos down below. And of course you will need your ToM+!</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/cables_sd_update.png" style="width:80.0%" />
 <figcaption>
 microUSB cables and example microSD card.
@@ -2261,7 +1611,7 @@ microUSB cables and example microSD card.
 </figure>
 <h3 id="sec:update_files">How do the update files look like?</h3>
 <p>Before you update the firmware, you obviously need to download from the Twizy forum (again <a href="https://www.twizy-forum.de/twiz-o-meter" class="uri">https://www.twizy-forum.de/twiz-o-meter</a>) the desired version update ZIP. You will probably need to register to the forum to see and download firmware files and images. It’s a really cool and active community, so I suggest to become a member anyway. After extracting the files in the folder, this is what you should get:</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/firmware_release_folder.png" style="width:100.0%" />
 <figcaption>
 Firmware release folder files list.
@@ -2269,7 +1619,7 @@ Firmware release folder files list.
 </figure>
 <p>First of all, we notice a text file with the <em>changeLog23.txt</em>, used to track the added features and bug fixed in the latest firmware release. Read it if you are curious to know what’s new or if you need additional help with the update procedure.<br />
 Next, there are two folders containing the <strong>LCD display firmware</strong> update in a <em>.tft</em> format. <strong>Choose the version</strong> made for your device: first folder if you got a ToM+ or a BigToM (that means bigger display) or the other one if you have a traditional ToM or you’re willing to update the Twin ToM (smaller screen). This is a crucial step, otherwise new icons and graphics won’t fit your display size.<br />
-The last one is the <em>ESP32Fw23.bin</em> binary file for the <strong>black box update</strong>. Make sure to have all of these files, because you will need them in the next steps.</p>
+The last one is the <em>ESP32_Fw23.bin</em> binary file for the <strong>black box update</strong>. Make sure to have all of these files, because you will need them in the next steps.</p>
 <h3 id="what-should-i-know-before-update">What should I know before update?</h3>
 <p>Now let’s prepare our ToM+ to be updated by <strong>toggling OFF the switch</strong> on the black box. Make sure to switch it off (<em>i.e. 0 symbol on the switch</em>) or you will surely cause serious problems to ToM+.</p>
 <p>So, if your Twizy is still powered on with the key in, simply switch it completely off and remove the ignition key. After this easy steps, you are ready to get into the update procedure, but remember to strictly follow the steps discussed in the guide. Don’t proceed by intuition, otherwise you will risk to permanently brick your device.<br />
@@ -2280,7 +1630,7 @@ The upgrading process is quite easy and you will need to update both the LCD fir
 <p>Unfortunately, not all microSD cards are working with the display, especially newer ones made for cameras, but for now I have tried class 10 HC 8 to 32 GB ones and they seem to work well. But feel free to try with your own memory card and see if it works.<br />
 Now that we’ve chosen a microSD card, that must have a storage capacity <strong>between 8 and 32 GB</strong>, we need to copy the LCD firmware on it. Before copying the file on it, we must make sure that there aren’t any other files or the upgrade won’t work.</p>
 <p>So, move any files to your computer and format the microSD card in a <strong>FAT32 format</strong> as I did in the screenshot here. To achieve that right, click on the card icon in your file explorer and select the <strong>“Format”</strong> option from the dropdown menu.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/forma_sd_steps.png" style="width:70.0%" />
 <figcaption>
 How to FAT32 format microSD steps.
@@ -2291,7 +1641,7 @@ How to FAT32 format microSD steps.
 <p>Now, we are ready to put the microSD card in the LCD display slot. It may help using some snipe nose pliers to carefully insert the microSD card. This should ensure you would center the internal SD card slot.<br />
 <strong>REMEMBER!</strong> The microSD card fits in the slot only in one way, with the contacts side pointing to the screen surface, as shown in the image. If it doesn’t, don’t force it! Try turning it to the other side.</p>
 <p>Now that the microSD card is inserted in the internal slot, slowly push it into the box until your hear a “click” sound. This will mean that you can safely remove the pliers without losing the card inside the box.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/sd_insert.jpg" style="width:60.0%" />
 <figcaption>
 Insert the microSD in the display hole.
@@ -2300,15 +1650,15 @@ Insert the microSD in the display hole.
 <h3 id="the-updating-workflow">The updating workflow</h3>
 <p>Once the microSD is in, we can carry on with the updating workflow. Now, let’s get back to our Twizy and plug the display back to the black box. Then, power on the display using the switch on the black box (<em>i.e. 1 symbol on the switch</em>) and, only after that, power on your Twizy using the ignition key.</p>
 <p>Wait for the LCD display to start the updating process until you see the progress percentage as shown in the figure below (both for the ToM+ and ToM display). The microSD copying process will usually take up to a minute and a half.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/update_screen_lcd.jpg" />
+<figure>
+<img src="figures/update_screen_lcd.jpg" style="width:100.0%" />
 <figcaption>
 ToM+ display update.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/copy_sd_card.png" />
+<img src="figures/copy_sd_card.png" style="width:100.0%" />
 <figcaption>
 ToM display update.
 </figcaption>
@@ -2325,31 +1675,31 @@ ToM display update.
 <h3 id="preparing-the-computer">Preparing the computer</h3>
 <p>Before plugging the cable in the computer, we need to install some programs to let it work properly. The <strong>ESP32 board</strong> needs some drivers to be recognized by the operative system, so we will download them directly from the official website.</p>
 <p>From the download page of the <a href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads">Silicon Lab website</a>, we need to choose our operative system version, as we can see in the screenshot I’ve taken down here.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/driver_download.png" style="width:100.0%" />
 <figcaption>
 Driver dowload page on Silicon Lab.
 </figcaption>
 </figure>
 <p>Since this section of the guide is specific to any Windows operative system we will download the <em>“CP210x Windows Drivers”</em> package pressing on the link pointed in yellow in the image above.</p>
-<p>The downloaded file will be a ZIP folder, usually called <em>“CP210xWindowsDrivers.zip”</em> in which you can find a couple of folders and some files. In the screenshot below are listed all the usual files contained in the ZIP folder.</p>
-<figure data-latex-placement="H">
+<p>The downloaded file will be a ZIP folder, usually called <em>“CP210x_Windows_Drivers.zip”</em> in which you can find a couple of folders and some files. In the screenshot below are listed all the usual files contained in the ZIP folder.</p>
+<figure>
 <img src="figures/driver_folder.png" style="width:70.0%" />
 <figcaption>
 Contents of driver ZIP folder.
 </figcaption>
 </figure>
-<p>Extract all the files in a dummy folder in your Desktop. Now, it’s important to choose the right <em>“.exe”</em> file to run in order to install the drivers. If your operating system is 64 bit (for most computers) you will run <em>CP210xVCPInstallerx64.exe</em> file, otherwise the second <em>“.exe”</em> file is the properly one, as show in the image.</p>
+<p>Extract all the files in a dummy folder in your Desktop. Now, it’s important to choose the right <em>“.exe”</em> file to run in order to install the drivers. If your operating system is 64 bit (for most computers) you will run <em>CP210xVCPInstaller_x64.exe</em> file, otherwise the second <em>“.exe”</em> file is the properly one, as show in the image.</p>
 <p>Make sure to run the executable file with admin permission by right clicking on it and selecting <strong>“Run as Administrator”</strong> option. If prompted allow the program to perform admin operations on your computer, or the driver installation process won’t start.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/wizard_step1.png" />
+<figure>
+<img src="figures/wizard_step1.png" style="width:100.0%" />
 <figcaption>
 First step: Press “Next”.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/wizard_step2.png" />
+<img src="figures/wizard_step2.png" style="width:100.0%" />
 <figcaption>
 Second step: “Accept” and “Next”.
 </figcaption>
@@ -2362,7 +1712,7 @@ Second step: “Accept” and “Next”.
 The next window you will probably see is this one shown on the right. Here you must accept the license by checking the first button <strong>“Accept the license”</strong>. Then, you can press the <strong>“Next”</strong> button as shown here and start the copy of the drivers in the right system folder: wait for the copy to finish.</p>
 <p>When the copy is done, the installation of CP210X drivers is complete and you can safely plug in the black box into your computer. Now press the <strong>“Finish”</strong> button to close the window.<br />
 Before doing anything make sure that the switch on ToM+ black box is powered OFF (<em>i.e. 0 symbol on the switch</em>). The Twizy must be powered off as well because, if you try plugging the cable in your PC while ToM+ is still powered by the car, you will mix power supplies (5V and 12V) and ToM+ will definitely die.</p>
-<figure id="fig:black_box_labels" data-latex-placement="H">
+<figure id="fig:black_box_labels">
 <img src="figures/black_box.jpg" style="width:60.0%" />
 <figcaption>
 The black box components.
@@ -2372,23 +1722,23 @@ The black box components.
 <p><strong>REMEMBER!</strong> Both sides of the cable fits only in one way in the corresponding plugs, so don’t force them or you will risk to brake the ToM+ port or your computer one. Try turning it to the other side and check if it works that way.<br />
 Now the computer should recognize the black box ESP32 board, if you installed the drivers properly. To check if it’s so, search for the <strong>“Device Manager”</strong> app on your PC and run it.</p>
 <p>Now you should have opened a window that looks like the one shown in the figure down below. Find the <strong>“Ports”</strong> row with a connector icon and double click it, opening the list of all of your serial devices. As I did in the screenshot look for <em>“Silicon Labs CP210x to UART Bridge (COMx)”</em> and then note down the COM number, that is <strong>COM8</strong> in the example. This number will be useful in the next step to tell the PC where to upload the new firmware version. Let’s continue this process…</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/device_manager.png" style="width:80.0%" />
 <figcaption>
 Device manager UART serial port (COM8).
 </figcaption>
 </figure>
 <p>Visit the <a href="https://www.espressif.com/en/support/download/other-tools">ESP32 official website</a> to download a tool that we will need to flash the firmware on our black box board. Look for <strong>“Flash Download Tools”</strong> and press the button as shown in the image. Then, search in the page for the <em>“Flash Download Tools”</em> with the save icon and press it.</p>
-<p>It will download a ZIP folder called <em>“flashdownloadtoolx.x.x.zip”</em>, where the “x” symbols will be replaced by the version name, which is <strong>V3.9.11</strong> in this example. Opening the downloaded ZIP folder, you will notice that there is another folder in it. Extract that one on your Destktop or wherever you want and open it. The files contained in it would usually be the ones listed in the screenshot below.</p>
-<figure data-latex-placement="H">
+<p>It will download a ZIP folder called <em>“flash_download_tool_x.x.x.zip”</em>, where the “x” symbols will be replaced by the version name, which is <strong>V3.9.11</strong> in this example. Opening the downloaded ZIP folder, you will notice that there is another folder in it. Extract that one on your Destktop or wherever you want and open it. The files contained in it would usually be the ones listed in the screenshot below.</p>
+<figure>
 <img src="figures/esptool_folder.png" style="width:70.0%" />
 <figcaption>
 Contents of Flash Tools ZIP folder.
 </figcaption>
 </figure>
-<p>Select the <em>“flashdownloadtool.11.exe”</em> or whatever version you downloaded and run it with admin permissions, by right clicking on the file and selecting <strong>“Run as Administrator”</strong> option. If prompted, allow the executable file to perform operations on your computer.<br />
+<p>Select the <em>“flash_download_tool_3.9.11.exe”</em> or whatever version you downloaded and run it with admin permissions, by right clicking on the file and selecting <strong>“Run as Administrator”</strong> option. If prompted, allow the executable file to perform operations on your computer.<br />
 Once the program is started, you should see a terminal window opening, that is going to lunch in some seconds the user interface. It should look like as the first one shown in the example here. You need to change the <strong>“ChypType”</strong> to <em>“ESP32”</em> as it’s shown in the second step down below. Leave the rest as it is and press <strong>“OK”</strong> button.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/launching_flashtool.png" style="width:85.0%" />
 <figcaption>
 Select ESP32 motherboard in the choice box.
@@ -2397,9 +1747,9 @@ Select ESP32 motherboard in the choice box.
 <h3 id="the-updating-workflow-1">The updating workflow</h3>
 <p>As soon as you press the <strong>“OK”</strong> button a <em>“ESP32 DOWNLOAD TOOL”</em> window will open. Now, extract the binary file (<em>.bin</em> extension) attached in the ToM+ firmware release ZIP as we discussed in Section <a href="#sec:update_files" data-reference-type="ref" data-reference="sec:update_files">5.1.3</a>.</p>
 <p>Then, press the <strong>“…”</strong> button shown in the first image and select the path of the <em>“.bin”</em> file. Once you did that, press the <strong>“Open”</strong> button and you will see a green record in the first line containing the path you’ve just confirmed.</p>
-<p>Proceed by <strong>flagging the check box</strong> next to the first line, choosing the firmware you want to upload. Then, type in the text box shown in the second picture this sequence of characters: <strong>0<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math><!-- -->10000</strong> (with four zeros). This represents the starting memory address where the firmware files will be stored.</p>
+<p>Proceed by <strong>flagging the check box</strong> next to the first line, choosing the firmware you want to upload. Then, type in the text box shown in the second picture this sequence of characters: <strong>0<span class="math inline">×</span><!-- -->10000</strong> (with four zeros). This represents the starting memory address where the firmware files will be stored.</p>
 <p>Now, it comes the last step of the configuration: select the COM number using the list box in the bottom right corner. Make sure to select the right COM, which is the one we previously note down from the <strong>Device Manager</strong> page.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/flashtool_page.png" style="width:100.0%" />
 <figcaption>
 ESP32 Download Tool configuration steps.
@@ -2407,7 +1757,7 @@ ESP32 Download Tool configuration steps.
 </figure>
 <p>Now let’s start the update pressing the <strong>“START”</strong> button as shown in the first picture. A green progress bar will appear in the bottom of the window and the whole process should usually take a couple of minutes.</p>
 <p>Once the upload is completed, you will see a <strong>“FINISH”</strong> message in the green box at the bottom left corner, as shown in the image. As an additional confirm, the progress bar will be full and now the update is done.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/flashtool_page2.png" style="width:100.0%" />
 <figcaption>
 ESP32 Download Tool finalizing update.
@@ -2421,24 +1771,24 @@ ESP32 Download Tool finalizing update.
 <p>So it’s crucial to mount the new firmware on the motherboard of ToM+ as well. To do that, we won’t need the microSD card anymore, but we will use the microUSB cable we prepared before and the computer. In fact, we will flash the firmware directly on the ESP32 board to mount the new software.</p>
 <p>Before doing anything, turn OFF ToM+ black box switch (<em>i.e. 0 symbol on it</em>) and power off your Twizy as well. It’s an important step to strictly follow to avoid damages to the device.</p>
 <h3 id="preparing-the-computer-1">Preparing the computer</h3>
-<p>Download the ToM+ firmware update folder attached to the firmware release post. Now, extract the binary file (<em>.bin</em> extension) attached in the ToM+ firmware release ZIP as we discussed in Section <a href="#sec:update_files" data-reference-type="ref" data-reference="sec:update_files">5.1.3</a>. The file in it is usually called <em>“FwXXESP32.bin”</em>, where the <em>“XX”</em> symbol will be replaced by the version number, for instance <em>“23”</em>.<br />
+<p>Download the ToM+ firmware update folder attached to the firmware release post. Now, extract the binary file (<em>.bin</em> extension) attached in the ToM+ firmware release ZIP as we discussed in Section <a href="#sec:update_files" data-reference-type="ref" data-reference="sec:update_files">5.1.3</a>. The file in it is usually called <em>“FwXX_ESP32.bin”</em>, where the <em>“XX”</em> symbol will be replaced by the version number, for instance <em>“23”</em>.<br />
 <strong>Disclaimer:</strong> <em>this black box process was tested using Ubuntu 20.04 (hope it will work with other Unix distribution too). Do not plug the black box until explicitly told to do so</em>.<br />
 Now we need to install the esptool package, to flash the new firmware onto the black box. Do this, either with the package manager UI provided by your Unix distribution, or with the appropriate command in a terminal. For instance, <em>“sudo apt-get esptool”</em>, as shown in the image. If prompted, type in the password of the sudo user, then press ENTER and wait.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/apt_get_esptool.png" style="width:100.0%" />
 <figcaption>
 Installing esptool package on Ubuntu.
 </figcaption>
 </figure>
 <p>Next you need to install python, if you don’t have it, since the esptool is written in python language. So you need to type the command <em>“sudo apt-get python”</em>, as shown in the image. Again, if prompted, type in the password of the sudo user, then press ENTER and wait.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/apt_get_python.png" style="width:100.0%" />
 <figcaption>
 Installing python package on Ubuntu.
 </figcaption>
 </figure>
 <p>Once we have installed both packages type <em>“sudo tail -f /var/log/messages”</em> in the terminal as shown in the image to monitor in real-time the log file, that will show us which COM the black box will be associated to by the OS. If prompted, type in the password of the sudo user, then press ENTER. <strong>Now we can plug in the black box</strong>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/tail_com.png" style="width:100.0%" />
 <figcaption>
 Monitor real-time COM connections.
@@ -2480,7 +1830,7 @@ As soon as you plug the black box to the computer you should get an output simil
 <p>The line we are interested in is this one: <em>“cp210x converter now attached to ttyUSB0”</em> where the word <strong>“ttyUSB0”</strong> is the serial port where the black box is attached. So, note down this port, that can be different from mine, because we will need it while uploading the new firmware.</p>
 <h3 id="the-updating-workflow-2">The updating workflow</h3>
 <p>Navigate with your file manager in the folder where the firmware <em>.bin</em> file is stored and open a terminal in it by right clicking on the folder and selecting <strong>“Open Terminal”</strong> option from the dropdown menu. Or if you prefer, you can manually navigate through your folders using the “cd” command until you find the right one.</p>
-<p>Once you are in the correct directory, execute this long and boring command, replacing <em>“ttyUSBx”</em> with the serial port name we noted down in the step before (e.g. <em>“ttyUSB0”</em>) and <em>“ESP32FwXX.bin”</em> with the name of the <em>“.bin”</em> file which contains the firmware version to load on ToM+ (e.g. <em>“ESP32Fw23.bin”</em>).</p>
+<p>Once you are in the correct directory, execute this long and boring command, replacing <em>“ttyUSBx”</em> with the serial port name we noted down in the step before (e.g. <em>“ttyUSB0”</em>) and <em>“ESP32_FwXX.bin”</em> with the name of the <em>“.bin”</em> file which contains the firmware version to load on ToM+ (e.g. <em>“ESP32_Fw23.bin”</em>).</p>
 <pre><code>    python /usr/share/esptool/esptool.py --chip auto --port /dev/ttyUSBx --baud
 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio
 --flash_freq 40m --flash_size 4MB 0x10000 ESP32_FwXX.bin</code></pre>
@@ -2528,7 +1878,7 @@ Then, you will need the compiled version of ESP32 compatible Twizy-cfg, that you
 <h2 id="the-updating-workflow-3">The updating workflow</h2>
 <p>Now connect to the web server following one of the methods exaplained in Section <a href="#sec:web_server_access" data-reference-type="ref" data-reference="sec:web_server_access">4.4.2</a> and then navigate through the <strong>“OTA Update and Prefs”</strong> page (Section <a href="#sec:web_ota_update" data-reference-type="ref" data-reference="sec:web_ota_update">4.4.10</a>) and use the previously extracted <em>“.bin”</em> file to perform the update, selecting the <strong>“Update to special partition”</strong> flag (otherwise you will replace the original ToM+ firmware).<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ota_page3.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Update and info table.
@@ -2538,7 +1888,7 @@ OTA Update page — Update and info table.
 <p>The <strong>password</strong> is the default ToM+ password, which is the word “pass” followed by your device serial number (e.g. <em>pass129777</em>). Serial number can be found in the settings page as explained in Figure <a href="#fig:settings_page" data-reference-type="ref" data-reference="fig:settings_page">3.3</a>.<br />
 Now, open a web browser and type <strong>192.168.4.1/webserial</strong> to navigate to the web server interface, where you can send tuning commands. The command terminal looks like the one shown in the image here. As already said, tuning isn’t an official ToM+ feature and <em>Twizy-cfg</em> wasn’t written by me, so please refer to <a href="https://www.twizy-forum.de/projekte-twizy/83451-twizy-cfg-sevcon-shell-fuer-arduino?start=0">Twizy-cfg topic</a> or to its <a href="https://github.com/dexterbg/Twizy-Cfg">Github repository</a> to know tuning commands and configurations.<br />
 </p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/TuningMonitor.PNG" style="width:70.0%" />
 <figcaption>
 Tuning monitor to perform tuning commands.
@@ -2546,7 +1896,7 @@ Tuning monitor to perform tuning commands.
 </figure>
 <p>As long as you are using Twizy-cfg, ToM+ firmware won’t be loaded and so the display won’t power on. When you want to get back to official ToM+ firmware, you will just need to type in the tuning monitor this self-explanatory command: <strong>reboot</strong>.<br />
 And that’s it, ToM+ reboots to the other partition and gets back to its normal behaviour and the tuning configuration will persist in your Twizy. The next time you will need the Twizy-cfg shell, just go in the <strong>“OTA Update and Prefs”</strong> page on ToM+ web server and select the option <em>“REBOOT FROM SPECIAL PARTITION”</em> from the table shown in the next image. No need to upload the <em>“.bin”</em> file again.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/ota_boot.png" style="width:100.0%" />
 <figcaption>
 OTA Update page — Boot options table.
@@ -2557,15 +1907,15 @@ OTA Update page — Boot options table.
 <p>In this appendix I’ll explain how you can configure your ToM+ to interact with a WiFi AC switch / AC plug, or any other device running a <strong>Tasmota firmware</strong>.</p>
 <p>Basicaly they are <em>relais modules</em> which can be controlled remotly via a wireless connection. You can easly find this sort of devices on lots of e-commerce websites (like Amazon), for a few tens of euros.<br />
 They have many formats, but frequently they appear in the two shown in the image. The second one is more compact and user-friendly, while the first one needs some cable connection to work with your electric equipments.</p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/Sonoff.PNG" />
+<figure>
+<img src="figures/Sonoff.PNG" style="width:100.0%" />
 <figcaption>
 Sonoff WiFi smart switch.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/TasmotaPlug.PNG" />
+<img src="figures/TasmotaPlug.PNG" style="width:100.0%" />
 <figcaption>
 Tasmota WiFi smart plug.
 </figcaption>
@@ -2584,7 +1934,7 @@ Then, you will obviously need a wireless switch or plug, depending on your needs
 In order to use them, as I did in this appendix, you have to upgrade them to Tasmota firmware. Web is full of guides about installing Tasmota firmware, so look for the one that suits your device and follow it. For users who don’t want to face with firmware update procedure, I personally suggest to buy a device already running Tasmota firmware.</p>
 <h2 id="tasmota-mqtt-configuration">Tasmota MQTT configuration</h2>
 <p>Navigate to the <strong>Tasmota WebUI</strong> and you will get a landing page similar to the one show below. At any time, if unsure, please refer to the <a href="https://tasmota.github.io/docs/">official documentation</a>.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/Mqtt1.PNG" style="width:45.0%" />
 <figcaption>
 Tasmota webUI — Landing page.
@@ -2592,15 +1942,15 @@ Tasmota webUI — Landing page.
 </figure>
 <p>First of all, press the <strong>“Configuration”</strong> button that will take you to the page shown in the first image below. After that, configure the <em>WiFi connection</em>, entering your parameters (SSID and password) in Tasmota’s <strong>“Configure WiFi”</strong> page. Then, follow the instruction to configure <em>MQTT settings</em>, accessing <strong>“Configure MQTT”</strong> webUI page.<br />
 </p>
-<figure data-latex-placement="ht">
 <figure>
-<img src="figures/Mqtt2.PNG" />
+<figure>
+<img src="figures/Mqtt2.PNG" style="width:100.0%" />
 <figcaption>
 Configuration page.
 </figcaption>
 </figure>
 <figure>
-<img src="figures/Mqtt4.PNG" />
+<img src="figures/Mqtt4.PNG" style="width:100.0%" />
 <figcaption>
 MQTT configuration page.
 </figcaption>
@@ -2616,11 +1966,11 @@ In the first field enter whatever you want. I suggest something that reminds you
 If you use Maqiatto instead, configured following Section <a href="#sec:free_broker" data-reference-type="ref" data-reference="sec:free_broker">4.2.3</a> or any another broker which adds <em>your email as a prefix</em> of the topic name, then edit the <strong>“Full Topic”</strong> field accordingly. The fields will be the one shown in the second image above, so it becomes <strong>myemail@gmail.com/%prefix%/%topic%/</strong>, adding your userID (email) as a prefix.</p>
 <p>Finally, press the <strong>“Save”</strong> green button and wait until the device reboots.<br />
 <strong>REMEMBER!</strong> If you are using Maqiatto broker, you may need to add the new topic to your account as explained in Figure <a href="#sec:free_broker_add_topics" data-reference-type="ref" data-reference="sec:free_broker_add_topics">4.2</a>.</p>
-<p>In this case, you’ll have to add <strong>cmnd/&lt;your Tasmota topic name&gt;/Power</strong> as the new topic name, that will become <em>cmnd/charge/Power</em> if you followed the image.</p>
+<p>In this case, you’ll have to add <strong>cmnd/&lt;your_Tasmota_topic_name&gt;/Power</strong> as the new topic name, that will become <em>cmnd/charge/Power</em> if you followed the image.</p>
 <h2 id="tom-tasmota-configuration">ToM+ Tasmota configuration</h2>
 <p>Open ToM+ webserver as explained in Section <a href="#sec:web_server_access" data-reference-type="ref" data-reference="sec:web_server_access">4.4.2</a> and go to the <strong>“Alarm triggers”</strong> page. Now, add a new allarm to the list accordingly to the item which will control your Tasmota device, as explained in Section <a href="#sec:web_alarm_triggers" data-reference-type="ref" data-reference="sec:web_alarm_triggers">4.4.8</a>.</p>
 <p>In my case, I chose <strong>“Battery SOC”</strong> item, that will trigger alarm when its value will be <em>equal to 97%</em>, to notify the quite completed charge.</p>
-<figure data-latex-placement="H">
+<figure>
 <img src="figures/Tom01.PNG" style="width:70.0%" />
 <figcaption>
 Adding the Tasmota trigger on ToM+.
@@ -2629,21 +1979,21 @@ Adding the Tasmota trigger on ToM+.
 <p>As you may notice, the most important part is to configure properly the <strong>“Aux Cmd”</strong> field, because it contains the control MQTT command that ToM+ will send to the Tasmota device.</p>
 <p>If you have your own MQTT broker (i.e. <em>not Maqiatto</em>) the <strong>Aux Cmd</strong> will have this syntax:</p>
 <ul>
-<li><p><em>cmnd/&lt;your Tasmota topic name&gt;/Power 1</em> if you want to power ON the device.</p></li>
-<li><p><em>cmnd/&lt;your Tasmota topic name&gt;/Power 0</em> if you want to power it OFF.</p></li>
+<li><p><em>cmnd/&lt;your_Tasmota_topic_name&gt;/Power 1</em> if you want to power ON the device.</p></li>
+<li><p><em>cmnd/&lt;your_Tasmota_topic_name&gt;/Power 0</em> if you want to power it OFF.</p></li>
 </ul>
 <p>Again, in our example the command becomes <strong>cmnd/charge/Power 1</strong> to power the lamp ON.<br />
 Otherwise, if you are using Maqiatto broker or another one which uses your userID (e-mail) as a prefix in topics name, then the <strong>Aux Cmd</strong> syntax will look in this other way:</p>
 <ul>
-<li><p><em>myemail@gmail.com/cmnd/&lt;your Tasmota topic name&gt;/Power 1</em> to power it ON.</p></li>
-<li><p><em>myemail@gmail.com/cmnd/&lt;your Tasmota topic name&gt;/Power 0</em> to power it OFF.</p></li>
+<li><p><em>myemail@gmail.com/cmnd/&lt;your_Tasmota_topic_name&gt;/Power 1</em> to power it ON.</p></li>
+<li><p><em>myemail@gmail.com/cmnd/&lt;your_Tasmota_topic_name&gt;/Power 0</em> to power it OFF.</p></li>
 </ul>
 <p>In our case, the command becomes <strong>myemail@gmail.com/cmnd/charge/Power 1</strong>.<br />
 If you want to stop charging and then restart when specific conditions are met, you need to add two alarms, one for each Power ON/OFF condition, using the explained syntax accordingly.<br />
 Please note that, if you have a device with more relais, you will have to edit the above syntax specifying which relais you want to control: using <strong>“Power1”</strong> for the first relay, <strong>“Power2”</strong> for the second one and so on. This becomes:</p>
 <ul>
-<li><p><em>cmnd/&lt;your Tasmota topic name&gt;/Power1 1</em> to power ON the first relay.</p></li>
-<li><p><em>cmnd/&lt;your Tasmota topic name&gt;/Power1 0</em> to power it OFF.</p></li>
+<li><p><em>cmnd/&lt;your_Tasmota_topic_name&gt;/Power1 1</em> to power ON the first relay.</p></li>
+<li><p><em>cmnd/&lt;your_Tasmota_topic_name&gt;/Power1 0</em> to power it OFF.</p></li>
 </ul>
 <p>The same syntax distinction about Maqiatto and owned brokers applies here as well.</p>
 <h2 id="common-problems-and-fixes">Common problems and fixes</h2>

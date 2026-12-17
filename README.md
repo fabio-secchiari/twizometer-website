@@ -1,8 +1,32 @@
-# ToM+ Documentation Website
+# ToM+ website
 
-This is a zero-build static website generated from `index.md`. Upload the contents of this folder to Cloudflare Pages.
+Static website for twizometer.fabiojava.it, deployed with Cloudflare Pages (no build command, output directory = repository root).
 
-## Important: images
-The generated HTML keeps the original relative paths such as `figures/dashboard.jpg` and `icons/BatterySoc.jpg`. Copy the original `figures/` and `icons/` folders next to `index.html` before deploying.
+| Page | What it is |
+|------|------------|
+| `index.html` | ToM+ user manual (EN/DE/FR), loaded from `content/*.html` |
+| `products.html` | Product list and information request form (IT/EN/DE/FR) |
+| `privacy.html` | Privacy notice for the form (IT/EN/DE/FR) |
 
-No server-side code or build command is required.
+## Updating the manual
+
+The manual is generated from the [tom-wizard](https://github.com/fabio-secchiari/tom-wizard) repository. With both repositories side by side and `pandoc` installed:
+
+```bash
+tools/update_manual.sh ../tom-wizard
+```
+
+It regenerates `content/{en,de,fr}.html` from `markdown/index*.md`, copies `figures/` and `icons/`, and fails if an image referenced by the manual is missing.
+
+## Products
+
+Product cards and all page texts are in `js/site-content.js`, one block per language. Add, remove or edit a product there; the page and the form's product list are built from it.
+
+## Request form
+
+The form sends the request by email through [Web3Forms](https://web3forms.com) (free):
+
+1. On web3forms.com, enter `info.twizometer@gmail.com` to get an Access Key by email.
+2. Paste it into `WEB3FORMS_ACCESS_KEY` at the top of `js/site.js`.
+
+Until the key is set, the "Send" button opens the visitor's email app with the message already filled in.
