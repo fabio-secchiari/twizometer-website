@@ -4,8 +4,8 @@ Static website for twizometer.fabiojava.it, deployed with Cloudflare Pages (no b
 
 | Page | What it is |
 |------|------------|
-| `index.html` | ToM+ user manual (EN/DE/FR), loaded from `content/*.html` |
-| `products.html` | Product list and information request form (IT/EN/DE/FR) |
+| `manual.html` | ToM+ user manual (EN/DE/FR), loaded from `content/*.html` |
+| `index.html` | Landing page: products, web server demo and order form (IT/EN/DE/FR) |
 | `privacy.html` | Privacy notice for the form (IT/EN/DE/FR) |
 
 ## Updating the manual
