@@ -190,6 +190,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             contentContainer.innerHTML = html;
 
+            const productsLink =
+                document.getElementById("products-link");
+
+            if (productsLink) {
+
+                productsLink.textContent = {
+                    en: "ToM+ products →",
+                    de: "ToM+ Produkte →",
+                    fr: "Produits ToM+ →"
+                }[activeLanguage];
+
+                productsLink.href =
+                    `products.html?lang=${activeLanguage}`;
+
+            }
+
             fixHeadingIds();
 
             buildNavigation();

@@ -958,3 +958,20 @@ th {
     }
 
 }
+
+/* Link alla pagina prodotti */
+
+.products-link {
+    display: block;
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.products-link:hover {
+    filter: brightness(0.97);
+}
