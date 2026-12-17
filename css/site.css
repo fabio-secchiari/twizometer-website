@@ -394,7 +394,102 @@
     color: var(--text-secondary);
 }
 
+.product-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.product-price small {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ---------- Ordine ---------- */
+
+.order-fieldset {
+    border: 0;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.order-fieldset legend {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.order-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+.order-options.invalid {
+    outline: 2px solid #c62828;
+    outline-offset: 4px;
+}
+
+.order-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--background);
+    cursor: pointer;
+    line-height: 1.45;
+}
+
+.order-option:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+}
+
+.order-option input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex: none;
+    accent-color: var(--accent);
+}
+
+.order-option small {
+    color: var(--text-secondary);
+}
+
+.order-total {
+    margin: 12px 0 0;
+    font-weight: 600;
+    min-height: 1.4em;
+}
+
+/* ---------- Demo ---------- */
+
+.demo-frame {
+    display: block;
+    width: 100%;
+    height: 780px;
+    border: 0;
+    border-radius: 14px;
+    background: #fafafa;
+    box-shadow: var(--shadow);
+}
+
+.demo-3d {
+    color: var(--accent);
+    font-weight: 600;
+}
+
 @media (max-width: 760px) {
+    .demo-frame {
+        height: 640px;
+    }
+
     .hero {
         grid-template-columns: 1fr;
         padding-top: 24px;

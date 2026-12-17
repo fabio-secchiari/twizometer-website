@@ -41,7 +41,7 @@
             <h1 data-i18n="hero_title">ToM+</h1>
             <p data-i18n="hero_text"></p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="#products" data-i18n="hero_products">Products</a>
+                <a class="btn btn-primary" href="#request" data-i18n="hero_products">Products</a>
                 <a class="btn btn-secondary" href="index.html" data-manual-link data-i18n="hero_manual">Manual</a>
             </div>
         </div>
@@ -54,35 +54,47 @@
         <div class="products" id="product-grid"></div>
     </section>
 
+    <section class="section" id="demo">
+        <h2 data-i18n="demo_title">Try the web server</h2>
+        <p class="lead" data-i18n="demo_lead"></p>
+        <iframe class="demo-frame" src="demos/tom-webserver.html" title="ToM+ web server demo" loading="lazy"></iframe>
+        <p><a class="demo-3d" href="https://fabiojava.it" data-i18n="demo_3d">fabiojava.it</a></p>
+    </section>
+
     <section class="section">
         <p class="notice" data-i18n="notice"></p>
     </section>
 
     <section class="section" id="request">
-        <h2 data-i18n="form_title">Information request</h2>
+        <h2 data-i18n="form_title">Order</h2>
         <p class="lead" data-i18n="form_lead"></p>
 
         <form class="form-card" id="request-form" novalidate>
+            <fieldset class="order-fieldset">
+                <legend data-i18n="f_items">I would like to order:</legend>
+                <div id="order-options" class="order-options"></div>
+                <p id="order-total" class="order-total" aria-live="polite"></p>
+            </fieldset>
             <div class="form-grid">
                 <div class="field">
                     <label for="f-name" data-i18n="f_name">Name</label>
                     <input id="f-name" name="name" autocomplete="name" required maxlength="100">
                 </div>
                 <div class="field">
+                    <label for="f-forum" data-i18n="f_forum">Twizy-Forum.de username</label>
+                    <input id="f-forum" name="forum" maxlength="60">
+                </div>
+                <div class="field full">
                     <label for="f-email" data-i18n="f_email">Email</label>
                     <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
                 </div>
-                <div class="field">
-                    <label for="f-country" data-i18n="f_country">Country</label>
-                    <input id="f-country" name="country" autocomplete="country-name" maxlength="60">
-                </div>
-                <div class="field">
-                    <label for="f-product" data-i18n="f_product">Product</label>
-                    <select id="f-product" name="product"></select>
+                <div class="field full">
+                    <label for="f-address" data-i18n="f_address">Shipping address</label>
+                    <textarea id="f-address" name="address" autocomplete="street-address" required maxlength="500" rows="4" data-i18n-placeholder="f_address_ph"></textarea>
                 </div>
                 <div class="field full">
-                    <label for="f-message" data-i18n="f_message">Message</label>
-                    <textarea id="f-message" name="message" required maxlength="3000" data-i18n-placeholder="f_message_ph"></textarea>
+                    <label for="f-notes" data-i18n="f_notes">Notes</label>
+                    <textarea id="f-notes" name="notes" maxlength="2000" rows="3" data-i18n-placeholder="f_notes_ph"></textarea>
                 </div>
                 <label class="consent field full">
                     <input type="checkbox" name="consent" required>
