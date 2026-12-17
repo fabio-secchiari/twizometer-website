@@ -13,7 +13,7 @@
  * programma di posta dell'utente con il messaggio già compilato.
  */
 
-const WEB3FORMS_ACCESS_KEY = "";
+const WEB3FORMS_ACCESS_KEY = "3d9d9df9-02f0-4941-88e1-f38f5408549c";
 const CONTACT_EMAIL = "info.twizometer@gmail.com";
 const LANGS = ["it", "en", "de", "fr"];
 
