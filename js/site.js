@@ -1,9 +1,9 @@
 /*
  * Logica delle pagine Prodotti e Privacy: lingua, tema, schede prodotto
- * e invio del modulo di richiesta.
+ * e invio del modulo d'ordine.
  *
  * INVIO DEL MODULO
- * Le richieste partono tramite Web3Forms (https://web3forms.com), gratuito,
+ * Gli ordini partono tramite Web3Forms (https://web3forms.com), gratuito,
  * che le inoltra alla casella email registrata. Per attivarlo:
  *   1. su web3forms.com inserisci info.twizometer@gmail.com e ricevi
  *      l'Access Key via email;
@@ -79,7 +79,7 @@ function applyLanguage(lang) {
 
     applyTheme(document.documentElement.getAttribute("data-theme") || "light", t);
     renderProducts(t);
-    fillProductSelect(t);
+    renderOrderOptions(t);
 
     const select = document.getElementById("language-select");
     if (select) select.value = lang;
@@ -94,20 +94,32 @@ function escapeHtml(text) {
     ));
 }
 
+function euro(n) {
+    return currentLang === "en" ? `€${n}` : `${n} €`;
+}
+
+function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+}
+
 function renderProducts(t) {
     const grid = document.getElementById("product-grid");
     if (!grid) return;
     grid.innerHTML = window.PRODUCTS.map((p) => {
         const d = p[currentLang] || p.en;
+        const price = p.price == null ? t.price_request
+            : p.extra ? `+${euro(p.price)} <small>${escapeHtml(t.price_extra)}</small>`
+            : euro(p.price);
         return `
         <article class="product" id="product-${p.id}">
             <img src="${p.image}" alt="${escapeHtml(d.name)}" loading="lazy">
             <div class="product-body">
                 <span class="product-tag">${escapeHtml(d.tag)}</span>
                 <h3>${escapeHtml(d.name)}</h3>
+                <div class="product-price">${price}</div>
                 <p>${escapeHtml(d.text)}</p>
                 <ul>${d.points.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-                <button class="btn btn-primary" type="button" data-ask="${p.id}">
+                <button class="btn btn-primary" type="button" data-ask="${p.order || ""}">
                     ${escapeHtml(t.ask_button)}
                 </button>
             </div>
@@ -116,32 +128,50 @@ function renderProducts(t) {
 
     grid.querySelectorAll("[data-ask]").forEach((button) => {
         button.addEventListener("click", () => {
-            const select = document.getElementById("f-product");
-            if (select) select.value = button.dataset.ask;
+            const box = button.dataset.ask &&
+                document.querySelector(`#order-options input[value="${button.dataset.ask}"]`);
+            if (box) { box.checked = true; updateTotal(); }
             document.getElementById("request").scrollIntoView({ behavior: "smooth" });
-            setTimeout(() => document.getElementById("f-name")?.focus({ preventScroll: true }), 400);
+            const target = box ? "f-name" : "f-notes";
+            setTimeout(() => document.getElementById(target)?.focus({ preventScroll: true }), 400);
         });
     });
 }
 
-function fillProductSelect(t) {
-    const select = document.getElementById("f-product");
-    if (!select) return;
-    const previous = select.value;
-    select.innerHTML = window.PRODUCTS.map((p) => {
-        const d = p[currentLang] || p.en;
-        return `<option value="${p.id}">${escapeHtml(d.name)}</option>`;
-    }).join("") + `<option value="other">${escapeHtml(t.f_product_other)}</option>`;
-    if (previous) select.value = previous;
+
+/* ---------- Opzioni d'ordine ---------- */
+
+function renderOrderOptions(t) {
+    const list = document.getElementById("order-options");
+    if (!list) return;
+    const checked = new Set([...list.querySelectorAll("input:checked")].map((x) => x.value));
+    const shipping = fill(t.f_shipping, { n: window.SHIPPING_EUR });
+    list.innerHTML = window.ORDER_OPTIONS.map((o) => `
+        <label class="order-option">
+            <input type="checkbox" name="items" value="${o.id}"${checked.has(o.id) ? " checked" : ""}>
+            <span><b>${escapeHtml(o[currentLang])}</b> — ${euro(o.price)} <small>${escapeHtml(shipping)}</small></span>
+        </label>`).join("");
+    list.querySelectorAll("input").forEach((x) => x.addEventListener("change", updateTotal));
+    updateTotal();
 }
 
-function productName(id) {
-    const p = window.PRODUCTS.find((x) => x.id === id);
-    return p ? p.en.name : "Other / general question";
+function selectedOptions() {
+    return [...document.querySelectorAll("#order-options input:checked")]
+        .map((x) => window.ORDER_OPTIONS.find((o) => o.id === x.value));
+}
+
+function updateTotal() {
+    const out = document.getElementById("order-total");
+    if (!out) return;
+    const items = selectedOptions();
+    if (!items.length) { out.textContent = ""; return; }
+    const total = items.reduce((sum, o) => sum + o.price, 0) + window.SHIPPING_EUR;
+    out.textContent = fill(window.SITE_TEXT[currentLang].f_total, { t: total });
+    document.getElementById("order-options").classList.remove("invalid");
 }
 
 
-/* ---------- Modulo di richiesta ---------- */
+/* ---------- Modulo d'ordine ---------- */
 
 function setStatus(kind, text) {
     const status = document.getElementById("form-status");
@@ -153,23 +183,35 @@ async function submitRequest(event) {
     event.preventDefault();
     const form = event.target;
     const t = window.SITE_TEXT[currentLang];
-    if (!form.reportValidity()) return;
     const f = form.elements;                         // non form.name: è il nome del form
     if (f.namedItem("botcheck").checked) return;     // campo trappola per i bot
 
+    const items = selectedOptions();
+    if (!items.length) {
+        document.getElementById("order-options").classList.add("invalid");
+        setStatus("error", t.f_items_error);
+        document.getElementById("order-options").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+    }
+    if (!form.reportValidity()) return;
+
+    const total = items.reduce((sum, o) => sum + o.price, 0) + window.SHIPPING_EUR;
     const data = {
         name: f.namedItem("name").value.trim(),
         email: f.namedItem("email").value.trim(),
-        country: f.namedItem("country").value.trim(),
-        product: productName(f.namedItem("product").value),
-        message: f.namedItem("message").value.trim(),
+        forum_username: f.namedItem("forum").value.trim() || "-",
+        shipping_address: f.namedItem("address").value.trim(),
+        order: items.map((o) => `${o.en} — €${o.price}`).join("; "),
+        estimated_total: `€${total} (incl. €${window.SHIPPING_EUR} EU shipping)`,
+        notes: f.namedItem("notes").value.trim() || "-",
         language: currentLang
     };
 
     if (!WEB3FORMS_ACCESS_KEY) {
-        const body = `Name: ${data.name}\nEmail: ${data.email}\nCountry: ${data.country}\n` +
-                     `Product: ${data.product}\nLanguage: ${data.language}\n\n${data.message}`;
-        location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.mail_subject}: ${data.product}`)}` +
+        const body = `Order: ${data.order}\nEstimated total: ${data.estimated_total}\n\n` +
+                     `Name: ${data.name}\nEmail: ${data.email}\nTwizy-Forum.de: ${data.forum_username}\n` +
+                     `Shipping address:\n${data.shipping_address}\n\nNotes: ${data.notes}\nLanguage: ${data.language}`;
+        location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.mail_subject} — ${data.name}`)}` +
                         `&body=${encodeURIComponent(body)}`;
         setStatus("ok", t.f_mailto);
         return;
@@ -186,7 +228,7 @@ async function submitRequest(event) {
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
                 access_key: WEB3FORMS_ACCESS_KEY,
-                subject: `ToM+ — ${data.product} — ${data.name}`,
+                subject: `ToM+ order — ${data.name} — ${data.order}`,
                 from_name: "twizometer.fabiojava.it",
                 ...data
             })
@@ -194,6 +236,7 @@ async function submitRequest(event) {
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.success === false) throw new Error(result.message || response.status);
         form.reset();
+        updateTotal();
         setStatus("ok", t.f_ok);
     } catch (error) {
         console.error(error);
